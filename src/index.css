@@ -8,45 +8,45 @@
 
 @layer base {
   :root {
-    /* Light theme - White background with DARK text and golden accents */
+    /* Light theme - White background with BLACK text and golden accents */
     --background: 0 0% 100%;
-    --foreground: 0 0% 10%;
+    --foreground: 0 0% 5%;
 
-    --card: 0 0% 97%;
-    --card-foreground: 0 0% 10%;
+    --card: 45 20% 96%;
+    --card-foreground: 0 0% 5%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
+    --popover-foreground: 0 0% 5%;
 
-    --primary: 0 0% 10%;
+    --primary: 0 0% 5%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 40 10% 92%;
-    --secondary-foreground: 0 0% 15%;
+    --secondary: 45 15% 90%;
+    --secondary-foreground: 0 0% 5%;
 
-    --muted: 40 10% 90%;
-    --muted-foreground: 0 0% 35%;
+    --muted: 45 15% 88%;
+    --muted-foreground: 0 0% 25%;
 
     /* Golden/Amber accent like CV - #E5A125 equivalent */
     --accent: 40 80% 52%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 84% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 85%;
-    --input: 0 0% 85%;
+    --border: 45 10% 80%;
+    --input: 45 10% 80%;
     --ring: 40 80% 52%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 12%;
+    --sidebar-background: 0 0% 8%;
     --sidebar-foreground: 0 0% 95%;
     --sidebar-primary: 40 80% 52%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 18%;
+    --sidebar-accent: 0 0% 15%;
     --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 0% 22%;
+    --sidebar-border: 0 0% 20%;
     --sidebar-ring: 40 80% 52%;
   }
 
