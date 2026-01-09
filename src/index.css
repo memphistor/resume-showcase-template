@@ -27,8 +27,8 @@
     --muted: 45 15% 88%;
     --muted-foreground: 0 0% 25%;
 
-    /* Golden/Amber accent like CV - #E5A125 equivalent */
-    --accent: 40 80% 52%;
+    /* Golden/Amber accent - darker for light mode contrast */
+    --accent: 35 90% 38%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 45%;
