@@ -1,16 +1,71 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Mail, Phone, MapPin, Linkedin, Github, Twitter } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Github, Twitter, Copy, Check } from "lucide-react";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { toast } = useToast();
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
+
+  const email = "imie.nazwisko@email.com";
+  const phone = "+48 123 456 789";
+
+  const handleCopy = async (text: string, type: 'email' | 'phone') => {
+    try {
+      await navigator.clipboard.writeText(text);
+      if (type === 'email') {
+        setCopiedEmail(true);
+        setTimeout(() => setCopiedEmail(false), 2000);
+      } else {
+        setCopiedPhone(true);
+        setTimeout(() => setCopiedPhone(false), 2000);
+      }
+      toast({
+        title: "Skopiowano!",
+        description: type === 'email' ? "Adres email skopiowany do schowka" : "Numer telefonu skopiowany do schowka",
+      });
+    } catch (err) {
+      toast({
+        title: "Błąd",
+        description: "Nie udało się skopiować do schowka",
+        variant: "destructive",
+      });
+    }
+  };
 
   const contactInfo = [
-    { icon: Mail, label: "Email", value: "imie.nazwisko@email.com", href: "mailto:imie.nazwisko@email.com" },
-    { icon: Phone, label: "Telefon", value: "+48 123 456 789", href: "tel:+48123456789" },
-    { icon: MapPin, label: "Lokalizacja", value: "Warszawa, Polska", href: "#" },
+    { 
+      icon: Mail, 
+      label: "Email", 
+      value: email, 
+      href: `mailto:${email}`,
+      copyable: true,
+      type: 'email' as const,
+      copied: copiedEmail,
+    },
+    { 
+      icon: Phone, 
+      label: "Telefon", 
+      value: phone, 
+      href: `tel:${phone.replace(/\s/g, '')}`,
+      copyable: true,
+      type: 'phone' as const,
+      copied: copiedPhone,
+    },
+    { 
+      icon: MapPin, 
+      label: "Lokalizacja", 
+      value: "Warszawa, Polska", 
+      href: "#",
+      copyable: false,
+      type: null,
+      copied: false,
+    },
   ];
 
   const socialLinks = [
@@ -60,21 +115,35 @@ const ContactSection = () => {
             {contactInfo.map((item, index) => {
               const Icon = item.icon;
               return (
-                <a
-                  key={index}
-                  href={item.href}
-                  className="flex items-center gap-4 group"
-                >
-                  <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center group-hover:bg-accent/20 transition-colors duration-300">
-                    <Icon className="w-5 h-5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">{item.label}</p>
-                    <p className="text-foreground font-medium group-hover:text-accent transition-colors duration-300">
-                      {item.value}
-                    </p>
-                  </div>
-                </a>
+                <div key={index} className="flex items-center gap-4 group">
+                  <a
+                    href={item.href}
+                    className="flex items-center gap-4 flex-1"
+                  >
+                    <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center group-hover:bg-accent/20 transition-colors duration-300">
+                      <Icon className="w-5 h-5 text-accent" />
+                    </div>
+                    <div>
+                      <p className="text-sm text-muted-foreground">{item.label}</p>
+                      <p className="text-foreground font-medium group-hover:text-accent transition-colors duration-300">
+                        {item.value}
+                      </p>
+                    </div>
+                  </a>
+                  {item.copyable && item.type && (
+                    <button
+                      onClick={() => handleCopy(item.value, item.type)}
+                      className="w-10 h-10 rounded-lg bg-secondary hover:bg-accent/20 flex items-center justify-center transition-all duration-300 group/btn"
+                      aria-label={`Kopiuj ${item.label.toLowerCase()}`}
+                    >
+                      {item.copied ? (
+                        <Check className="w-4 h-4 text-green-500" />
+                      ) : (
+                        <Copy className="w-4 h-4 text-muted-foreground group-hover/btn:text-accent transition-colors" />
+                      )}
+                    </button>
+                  )}
+                </div>
               );
             })}
           </motion.div>
