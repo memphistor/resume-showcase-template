@@ -4,25 +4,14 @@ import { useRef, useState } from "react";
 import { Building2, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
+import { Link } from "react-router-dom";
 
 interface Project {
+  id: string;
   name: string;
   role: string;
   technologies: string[];
   shortResult: string;
-  star: {
-    situation: string;
-    task: string;
-    action: string;
-    result: string;
-  };
 }
 
 interface Position {
@@ -61,28 +50,18 @@ const companies: Company[] = [
         ],
         projects: [
           {
+            id: "vodeno-baas-clients",
             name: "Projekty dla klientów strategicznych BaaS",
             role: "PM Support / Business Analyst",
             technologies: ["Google Workspace", "Confluence", "Jira", "Developerhub"],
             shortResult: "Zwiększenie zakresu odpowiedzialności do PM Support",
-            star: {
-              situation: "Współpraca z klientami strategicznymi (Aion, Credex, InPost) oraz zewnętrznymi audytorami (KPMG) wymagała kompleksowego podejścia do zarządzania projektami.",
-              task: "Zapewnienie wsparcia projektowego na najwyższym poziomie, przygotowywanie dokumentacji i raportów dla interesariuszy.",
-              action: "Prowadziłem spotkania statusowe, przygotowywałem prezentacje dla zarządu, zbierałem wymagania i tworzyłem szczegółowe analizy. Wykorzystywałem narzędzia AI do optymalizacji codziennych zadań.",
-              result: "Zwiększenie zakresu odpowiedzialności z Account Managera do PM Support. Praca bezpośrednio z Project Management Lead oraz Head of Delivery przy strategicznych projektach.",
-            },
           },
           {
+            id: "vodeno-pm-projects",
             name: "Krótkoterminowe projekty PM",
             role: "Project Manager",
             technologies: ["Jira", "Confluence", "Google Workspace"],
             shortResult: "Poprowadzenie z sukcesem dwóch projektów w roli PM",
-            star: {
-              situation: "Organizacja potrzebowała wsparcia w zarządzaniu krótkoterminowymi projektami pobocznymi.",
-              task: "Przejąć pełną odpowiedzialność za prowadzenie projektów od początku do końca.",
-              action: "Zarządzałem przestrzeniami dyskowymi projektów, tworzyłem raporty budżetowe, koordynowałem pracę zespołu.",
-              result: "Poprowadzenie z sukcesem dwóch krótkoterminowych projektów w roli PM.",
-            },
           },
         ],
       },
@@ -106,16 +85,11 @@ const companies: Company[] = [
         ],
         projects: [
           {
+            id: "targetpro-reporting",
             name: "Optymalizacja raportowania sprzedażowego",
             role: "Sales Analyst",
             technologies: ["Excel", "VBA", "Power Query", "Power Automate", "SQL"],
             shortResult: "Skrócenie czasu przygotowywania raportów o 90%",
-            star: {
-              situation: "Proces przygotowywania raportów sprzedażowych dla ogólnopolskich menadżerów był czasochłonny i nieefektywny.",
-              task: "Zoptymalizować i zautomatyzować proces raportowania, zmniejszając czas potrzebny na przygotowanie danych.",
-              action: "Stworzyłem automatyzacje w VBA i Power Query, zintegrowałem Power Automate do automatycznego generowania raportów, zoptymalizowałem zapytania SQL.",
-              result: "Skrócenie czasu przygotowywania raportów o 90%. Rozwój zawodowy i zdobycie certyfikatów ECBA i PSM.",
-            },
           },
         ],
       },
@@ -139,16 +113,11 @@ const companies: Company[] = [
         ],
         projects: [
           {
+            id: "trading-risk-management",
             name: "Rozwój kompetencji tradingowych",
             role: "Trader",
             technologies: ["Analiza techniczna", "TradingView", "De-Fi", "Blockchain"],
             shortResult: "Rozwój zdolności analitycznych i zarządzania ryzykiem",
-            star: {
-              situation: "Potrzeba rozwoju umiejętności analitycznych i decyzyjnych w środowisku o wysokim ryzyku.",
-              task: "Zbudować systematyczne podejście do tradingu i zarządzania kapitałem.",
-              action: "Stosowałem analizę fundamentalną, techniczną (wsparcia i opory, linie trendu, formacje, średnie kroczące), zarządzałem ryzykiem i kapitałem.",
-              result: "Rozwój w dziedzinie zarządzania ryzykiem, samodyscypliny, zdolności analitycznych, decyzyjności, kontrolowania emocji i stresu.",
-            },
           },
         ],
       },
@@ -170,16 +139,11 @@ const companies: Company[] = [
         ],
         projects: [
           {
+            id: "gabi-remote-training",
             name: "Reorganizacja systemu szkoleniowego",
             role: "Quality Assurance Analyst",
             technologies: ["Systemy szkoleniowe", "Dokumentacja", "Audyt"],
             shortResult: "Transformacja szkoleń na model 100% zdalny",
-            star: {
-              situation: "Pandemia COVID-19 wymagała natychmiastowej transformacji procesów szkoleniowych.",
-              task: "Zreorganizować podejście szkoleniowe z modelu stacjonarnego na w pełni zdalny.",
-              action: "Opracowałem nowe procedury szkoleniowe, dostosowałem materiały do formatu online, wdrożyłem narzędzia do zdalnej certyfikacji.",
-              result: "Pomyślna reorganizacja podejścia szkoleniowego na 100% zdalnie bez utraty jakości.",
-            },
           },
         ],
       },
@@ -194,16 +158,11 @@ const companies: Company[] = [
         ],
         projects: [
           {
+            id: "gabi-team-scaling",
             name: "Skalowanie zespołu operacyjnego",
             role: "QA Analyst / Trainer",
             technologies: ["Dokumentacja", "Szkolenia", "Certyfikacja", "Audyt"],
             shortResult: "Rozbudowa zespołu z 20 do 200 pracowników",
-            star: {
-              situation: "Dynamiczny rozwój firmy wymagał szybkiego skalowania zespołu operacyjnego w Polsce.",
-              task: "Zbudować kompleksowy proces szkoleniowy i certyfikacyjny dla nowych pracowników.",
-              action: "Stworzyłem wewnętrzny proces certyfikacji, instrukcje, procedury i zasady. Przeprowadziłem około 100 szkoleń wdrożeniowych i zarządzałem nowymi zespołami podczas on-boardingu.",
-              result: "Udział w rozwijaniu polskiego zespołu Gabi Polska z 20 do 200 pracowników.",
-            },
           },
         ],
       },
@@ -218,16 +177,11 @@ const companies: Company[] = [
         ],
         projects: [
           {
+            id: "gabi-poland-launch",
             name: "Uruchomienie oddziału Gabi Polska",
             role: "Analityk biznesowo-systemowy / Team Leader",
             technologies: ["Dokumentacja", "Systemy ubezpieczeniowe USA", "Szkolenia"],
             shortResult: "Przeszkolenie pierwszych 20 pracowników",
-            star: {
-              situation: "Startup z Doliny Krzemowej otwierał oddział w Polsce i potrzebował zbudować zespół od podstaw.",
-              task: "Przygotować i przeprowadzić program szkoleniowy dla pierwszych pracowników polskiego oddziału.",
-              action: "Dołączyłem do startupu, przygotowałem program szkoleniowy, przeszkoliłem pierwszych 20 pracowników. Pełniłem hybrydową rolę: analityk biznesowo-systemowy, team leader, product manager, tester, operation specialist.",
-              result: "Pomyślne uruchomienie oddziału Gabi Polska z przeszkolonym zespołem 20 pracowników.",
-            },
           },
         ],
       },
@@ -239,7 +193,6 @@ const ExperienceSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [expandedCompanies, setExpandedCompanies] = useState<number[]>([0]);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const toggleCompany = (index: number) => {
     setExpandedCompanies((prev) =>
@@ -382,15 +335,16 @@ const ExperienceSection = () => {
                                     ))}
                                   </div>
                                 </div>
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => setSelectedProject(project)}
-                                  className="self-start flex items-center gap-2 hover:border-accent hover:text-accent transition-colors"
-                                >
-                                  Case Study
-                                  <ExternalLink className="w-3 h-3" />
-                                </Button>
+                                <Link to={`/projekty/${project.id}`}>
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    className="self-start flex items-center gap-2 hover:border-accent hover:text-accent transition-colors"
+                                  >
+                                    Case Study
+                                    <ExternalLink className="w-3 h-3" />
+                                  </Button>
+                                </Link>
                               </div>
                             </div>
                           ))}
@@ -403,83 +357,22 @@ const ExperienceSection = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* View All Projects Link */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="text-center mt-12"
+        >
+          <Link to="/projekty">
+            <Button variant="outline" size="lg" className="gap-2">
+              Zobacz wszystkie projekty
+              <ExternalLink className="w-4 h-4" />
+            </Button>
+          </Link>
+        </motion.div>
       </div>
-
-      {/* Project Detail Modal */}
-      <Dialog open={!!selectedProject} onOpenChange={() => setSelectedProject(null)}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="text-2xl">{selectedProject?.name}</DialogTitle>
-            <DialogDescription className="text-accent font-medium">
-              {selectedProject?.role}
-            </DialogDescription>
-          </DialogHeader>
-
-          {selectedProject && (
-            <div className="space-y-6 mt-4">
-              {/* Technologies */}
-              <div className="flex flex-wrap gap-2">
-                {selectedProject.technologies.map((tech, index) => (
-                  <Badge key={index} variant="secondary">
-                    {tech}
-                  </Badge>
-                ))}
-              </div>
-
-              {/* STAR Method */}
-              <div className="space-y-6">
-                <div className="bg-secondary/50 rounded-xl p-4 border-l-4 border-accent">
-                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-xs font-bold">
-                      S
-                    </span>
-                    Sytuacja
-                  </h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {selectedProject.star.situation}
-                  </p>
-                </div>
-
-                <div className="bg-secondary/50 rounded-xl p-4 border-l-4 border-accent">
-                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-xs font-bold">
-                      T
-                    </span>
-                    Zadanie
-                  </h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {selectedProject.star.task}
-                  </p>
-                </div>
-
-                <div className="bg-secondary/50 rounded-xl p-4 border-l-4 border-accent">
-                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-xs font-bold">
-                      A
-                    </span>
-                    Działanie
-                  </h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {selectedProject.star.action}
-                  </p>
-                </div>
-
-                <div className="bg-secondary/50 rounded-xl p-4 border-l-4 border-accent">
-                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-xs font-bold">
-                      R
-                    </span>
-                    Rezultat
-                  </h4>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {selectedProject.star.result}
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
     </section>
   );
 };
