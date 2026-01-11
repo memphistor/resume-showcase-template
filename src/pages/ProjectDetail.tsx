@@ -1,0 +1,303 @@
+import { useParams, Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowLeft, Building2, Calendar, CheckCircle, Lightbulb, Target, Zap } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { getProjectById } from "@/data/projects";
+import ThemeToggle from "@/components/ThemeToggle";
+
+const ProjectDetail = () => {
+  const { id } = useParams<{ id: string }>();
+  const project = id ? getProjectById(id) : undefined;
+
+  if (!project) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold text-foreground mb-4">Projekt nie znaleziony</h1>
+          <p className="text-muted-foreground mb-8">Przepraszamy, nie znaleźliśmy tego projektu.</p>
+          <Link to="/#experience">
+            <Button>
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Wróć do doświadczenia
+            </Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+          <Link to="/#experience">
+            <Button variant="ghost" size="sm" className="gap-2">
+              <ArrowLeft className="w-4 h-4" />
+              Powrót
+            </Button>
+          </Link>
+          <ThemeToggle />
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="py-20 px-6 bg-secondary/30">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="flex items-center gap-3 text-muted-foreground mb-6">
+              <Building2 className="w-5 h-5" />
+              <span>{project.company}</span>
+              <span className="text-border">•</span>
+              <Calendar className="w-5 h-5" />
+              <span>{project.period}</span>
+            </div>
+            
+            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
+              {project.name}
+            </h1>
+            
+            <p className="text-xl text-accent font-medium mb-6">
+              {project.role}
+            </p>
+            
+            <p className="text-2xl text-muted-foreground mb-8">
+              → {project.shortResult}
+            </p>
+            
+            <div className="flex flex-wrap gap-2">
+              {project.technologies.map((tech, index) => (
+                <Badge key={index} variant="secondary" className="text-sm">
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Challenge */}
+      <section className="py-16 px-6">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                <Target className="w-6 h-6 text-accent" />
+              </div>
+              <h2 className="text-2xl font-bold text-foreground">Wyzwanie</h2>
+            </div>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              {project.details.challenge}
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* STAR Method */}
+      <section className="py-16 px-6 bg-secondary/30">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <h2 className="text-2xl font-bold text-foreground mb-8">Metoda STAR</h2>
+            
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-card border border-border rounded-2xl p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
+                    S
+                  </span>
+                  <h3 className="text-lg font-semibold text-foreground">Sytuacja</h3>
+                </div>
+                <p className="text-muted-foreground">{project.star.situation}</p>
+              </div>
+              
+              <div className="bg-card border border-border rounded-2xl p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
+                    T
+                  </span>
+                  <h3 className="text-lg font-semibold text-foreground">Zadanie</h3>
+                </div>
+                <p className="text-muted-foreground">{project.star.task}</p>
+              </div>
+              
+              <div className="bg-card border border-border rounded-2xl p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
+                    A
+                  </span>
+                  <h3 className="text-lg font-semibold text-foreground">Działanie</h3>
+                </div>
+                <p className="text-muted-foreground">{project.star.action}</p>
+              </div>
+              
+              <div className="bg-card border border-border rounded-2xl p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
+                    R
+                  </span>
+                  <h3 className="text-lg font-semibold text-foreground">Rezultat</h3>
+                </div>
+                <p className="text-muted-foreground">{project.star.result}</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Approach */}
+      <section className="py-16 px-6">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                <Zap className="w-6 h-6 text-accent" />
+              </div>
+              <h2 className="text-2xl font-bold text-foreground">Podejście</h2>
+            </div>
+            
+            <ul className="space-y-4">
+              {project.details.approach.map((item, index) => (
+                <motion.li
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
+                  className="flex items-start gap-4 p-4 bg-card border border-border rounded-xl"
+                >
+                  <span className="w-8 h-8 rounded-full bg-accent/10 text-accent flex items-center justify-center font-medium flex-shrink-0">
+                    {index + 1}
+                  </span>
+                  <p className="text-foreground">{item}</p>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Key Achievements */}
+      <section className="py-16 px-6 bg-secondary/30">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                <CheckCircle className="w-6 h-6 text-accent" />
+              </div>
+              <h2 className="text-2xl font-bold text-foreground">Kluczowe osiągnięcia</h2>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-4">
+              {project.details.keyAchievements.map((achievement, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4, delay: 0.4 + index * 0.1 }}
+                  className="flex items-start gap-3 p-4 bg-card border border-border rounded-xl"
+                >
+                  <CheckCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                  <p className="text-foreground">{achievement}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Lessons Learned */}
+      <section className="py-16 px-6">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
+                <Lightbulb className="w-6 h-6 text-accent" />
+              </div>
+              <h2 className="text-2xl font-bold text-foreground">Wnioski i lekcje</h2>
+            </div>
+            
+            <div className="space-y-4">
+              {project.details.lessonsLearned.map((lesson, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: 0.5 + index * 0.1 }}
+                  className="flex items-start gap-4 p-4 bg-card border border-border rounded-xl border-l-4 border-l-accent"
+                >
+                  <Lightbulb className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                  <p className="text-foreground">{lesson}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 px-6 bg-secondary/30">
+        <div className="max-w-5xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            <h2 className="text-2xl font-bold text-foreground mb-4">
+              Zainteresowany współpracą?
+            </h2>
+            <p className="text-muted-foreground mb-8">
+              Chętnie opowiem więcej o moich doświadczeniach i projektach.
+            </p>
+            <div className="flex gap-4 justify-center">
+              <Link to="/#contact">
+                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                  Skontaktuj się
+                </Button>
+              </Link>
+              <Link to="/#experience">
+                <Button size="lg" variant="outline">
+                  Zobacz więcej projektów
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 px-6 border-t border-border">
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="text-muted-foreground text-sm">
+            © {new Date().getFullYear()} Filip Pira. Wszystkie prawa zastrzeżone.
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default ProjectDetail;
