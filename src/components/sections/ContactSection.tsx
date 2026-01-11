@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Mail, Phone, MapPin, Linkedin, Github, Twitter, Copy, Check } from "lucide-react";
+import { Mail, Phone, Linkedin, Copy, Check } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -12,8 +12,8 @@ const ContactSection = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
-  const email = "imie.nazwisko@email.com";
-  const phone = "+48 123 456 789";
+  const email = "pira.filip93@gmail.com";
+  const phone = "+48 505 205 155";
 
   const handleCopy = async (text: string, type: 'email' | 'phone') => {
     try {
@@ -57,21 +57,10 @@ const ContactSection = () => {
       type: 'phone' as const,
       copied: copiedPhone,
     },
-    { 
-      icon: MapPin, 
-      label: "Lokalizacja", 
-      value: "Warszawa, Polska", 
-      href: "#",
-      copyable: false,
-      type: null,
-      copied: false,
-    },
   ];
 
   const socialLinks = [
-    { icon: Linkedin, label: "LinkedIn", href: "#" },
-    { icon: Github, label: "GitHub", href: "#" },
-    { icon: Twitter, label: "Twitter", href: "#" },
+    { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/filip-pira" },
   ];
 
   return (
@@ -92,7 +81,7 @@ const ContactSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight"
         >
-          Porozmawiajmy o Twoim projekcie
+          Porozmawiajmy o współpracy
         </motion.h2>
 
         <motion.p
@@ -163,6 +152,8 @@ const ContactSection = () => {
                     <a
                       key={index}
                       href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center hover:bg-accent hover:text-accent-foreground transition-all duration-300"
                       aria-label={item.label}
                     >

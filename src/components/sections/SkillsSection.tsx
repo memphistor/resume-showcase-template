@@ -1,62 +1,72 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Languages, Users, Brain, Award } from "lucide-react";
+import { Code2, Languages, Users, Brain, Wrench } from "lucide-react";
 
 const technicalSkillCategories = [
   {
-    title: "Frontend",
-    skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Vue.js"],
+    title: "Analiza i raportowanie",
+    skills: ["Excel (zaawansowany)", "Power Query", "VBA", "Power Automate"],
   },
   {
-    title: "Backend",
-    skills: ["Node.js", "Python", "PostgreSQL", "MongoDB", "GraphQL"],
+    title: "Bazy danych",
+    skills: ["SQL (średniozaawansowany)", "MySQL", "PostgreSQL", "ETL"],
   },
   {
-    title: "DevOps",
-    skills: ["Docker", "Kubernetes", "AWS", "CI/CD", "Terraform"],
+    title: "Modelowanie",
+    skills: ["UML (podstawowy)", "BPMN (podstawowy)", "Analiza wymagań"],
   },
   {
-    title: "Narzędzia",
-    skills: ["Git", "Figma", "Jira", "Slack", "VS Code"],
+    title: "Programowanie",
+    skills: ["Python (podstawowy)", "Replit", "PyCharm", "MS VBA"],
+  },
+];
+
+const toolsAndSoftware = [
+  {
+    title: "Zarządzanie projektami",
+    tools: ["Jira", "Confluence", "Trello"],
+  },
+  {
+    title: "Dokumentacja",
+    tools: ["Document360", "Developerhub", "Canva"],
+  },
+  {
+    title: "Komunikacja",
+    tools: ["Google Chat", "Teams", "Slack", "Discord"],
+  },
+  {
+    title: "Środowisko pracy",
+    tools: ["Windows", "MacOS", "MS Office", "Google Workspace"],
   },
 ];
 
 const otherSkillsCategories = [
   {
-    title: "Języki obce",
+    title: "Język obcy",
     icon: Languages,
     items: [
-      { name: "Angielski", level: "C1 - Zaawansowany" },
-      { name: "Niemiecki", level: "B1 - Średniozaawansowany" },
+      { name: "Angielski", level: "B2/C1" },
+    ],
+  },
+  {
+    title: "Metodyki",
+    icon: Brain,
+    items: [
+      { name: "Agile / Scrum", level: "PSM I" },
+      { name: "Scrumban", level: "" },
+      { name: "Analiza biznesowa", level: "ECBA" },
     ],
   },
   {
     title: "Umiejętności miękkie",
     icon: Users,
     items: [
-      { name: "Komunikacja", level: "Doskonała" },
-      { name: "Praca zespołowa", level: "Doskonała" },
-      { name: "Rozwiązywanie problemów", level: "Zaawansowana" },
-      { name: "Zarządzanie czasem", level: "Zaawansowana" },
-    ],
-  },
-  {
-    title: "Kompetencje",
-    icon: Brain,
-    items: [
-      { name: "Metodyki Agile/Scrum", level: "" },
-      { name: "Code Review", level: "" },
-      { name: "Mentoring", level: "" },
-      { name: "Prezentacje techniczne", level: "" },
-    ],
-  },
-  {
-    title: "Certyfikaty",
-    icon: Award,
-    items: [
-      { name: "AWS Certified Developer", level: "2023" },
-      { name: "Google Cloud Professional", level: "2022" },
+      { name: "Komunikacja z interesariuszami", level: "" },
+      { name: "Prowadzenie spotkań", level: "" },
+      { name: "Prezentacje dla zarządu", level: "" },
+      { name: "Szkolenia i mentoring", level: "" },
+      { name: "Zarządzanie zespołem", level: "" },
     ],
   },
 ];
@@ -125,11 +135,50 @@ const SkillsSection = () => {
           </div>
         </motion.div>
 
+        {/* Tools & Software Subsection */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mb-16"
+        >
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
+              <Wrench className="w-5 h-5 text-accent" />
+            </div>
+            <h3 className="text-2xl font-semibold text-foreground">Narzędzia i programy</h3>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {toolsAndSoftware.map((category, categoryIndex) => (
+              <motion.div
+                key={categoryIndex}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.45 + categoryIndex * 0.1 }}
+                className="bg-card border border-border rounded-2xl p-6 hover:border-accent/50 transition-colors duration-300"
+              >
+                <h4 className="text-lg font-semibold text-foreground mb-4">{category.title}</h4>
+                <div className="flex flex-wrap gap-2">
+                  {category.tools.map((tool, toolIndex) => (
+                    <span
+                      key={toolIndex}
+                      className="px-3 py-1.5 bg-secondary text-secondary-foreground text-sm rounded-full"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
         {/* Other Skills Subsection */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
         >
           <div className="flex items-center gap-3 mb-8">
             <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
@@ -138,13 +187,13 @@ const SkillsSection = () => {
             <h3 className="text-2xl font-semibold text-foreground">Inne kompetencje</h3>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
             {otherSkillsCategories.map((category, categoryIndex) => (
               <motion.div
                 key={categoryIndex}
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.55 + categoryIndex * 0.1 }}
+                transition={{ duration: 0.6, delay: 0.65 + categoryIndex * 0.1 }}
                 className="bg-card border border-border rounded-2xl p-6 hover:border-accent/50 transition-colors duration-300"
               >
                 <div className="flex items-center gap-3 mb-6">
