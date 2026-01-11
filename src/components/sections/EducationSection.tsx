@@ -1,29 +1,36 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { GraduationCap, Award, BookOpen } from "lucide-react";
+import { Award, BookOpen } from "lucide-react";
 
 const education = [
   {
-    icon: GraduationCap,
-    year: "2010 - 2015",
-    title: "Magister Informatyki",
-    institution: "Politechnika Warszawska",
-    description: "Specjalizacja: Inżynieria Oprogramowania. Praca magisterska wyróżniona przez komisję.",
+    icon: Award,
+    year: "Sierpień 2023",
+    title: "Entry Certificate in Business Analysis (ECBA)",
+    institution: "IIBA - International Institute of Business Analysis",
+    description: "Certyfikat nr 79324317 potwierdzający podstawowe kompetencje w analizie biznesowej.",
   },
   {
     icon: Award,
-    year: "2023",
-    title: "AWS Solutions Architect Professional",
-    institution: "Amazon Web Services",
-    description: "Certyfikat potwierdzający zaawansowane umiejętności w projektowaniu systemów chmurowych.",
+    year: "Luty 2023",
+    title: "Professional Scrum Master I (PSM I)",
+    institution: "Scrum.org",
+    description: "Certyfikat potwierdzający fundamentalną wiedzę z zakresu Scrum i umiejętność stosowania terminologii zgodnej ze Scrum Guide.",
   },
   {
     icon: BookOpen,
-    year: "2021",
-    title: "Executive Leadership Program",
-    institution: "INSEAD Business School",
-    description: "Program rozwijający kompetencje liderskie i zarządcze w organizacjach technologicznych.",
+    year: "2022-2023",
+    title: "Kurs analizy biznesowej",
+    institution: "Analizait.pl",
+    description: "Kompleksowy kurs z zakresu analizy biznesowej i systemowej.",
+  },
+  {
+    icon: BookOpen,
+    year: "2022",
+    title: "UML i BPMN",
+    institution: "Udemy",
+    description: "Kurs modelowania procesów biznesowych i systemowych z wykorzystaniem UML i BPMN.",
   },
 ];
 
@@ -49,7 +56,7 @@ const EducationSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold text-foreground mb-16 leading-tight"
         >
-          Wykształcenie i certyfikaty
+          Certyfikaty i kursy
         </motion.h2>
 
         <div className="space-y-8">

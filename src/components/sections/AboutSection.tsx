@@ -24,7 +24,7 @@ const AboutSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold text-foreground mb-8 leading-tight"
         >
-          Pasjonat technologii z misją tworzenia lepszych produktów cyfrowych
+          Specjalista IT z pasją do zarządzania projektami i analizy biznesowej
         </motion.h2>
         
         <motion.div
@@ -34,18 +34,18 @@ const AboutSection = () => {
           className="space-y-6 text-lg text-muted-foreground leading-relaxed"
         >
           <p>
-            Od ponad dekady pracuję nad projektami, które zmieniają sposób w jaki ludzie 
-            korzystają z technologii. Moją specjalnością jest łączenie głębokiej wiedzy 
-            technicznej z intuicyjnym podejściem do user experience.
+            Jestem zaangażowany w kluczowe projekty w organizacjach, w tym projekty dla klientów 
+            strategicznych w obszarze BaaS, programy regulacyjne oraz naprawcze. Współpracuję 
+            z klientami takimi jak Aion, Credex, InPost oraz z zewnętrznymi audytorami, w tym KPMG.
           </p>
           <p>
-            Wierzę, że najlepsze rozwiązania powstają na przecięciu innowacji i pragmatyzmu. 
-            Każdy projekt traktuję jako okazję do stworzenia czegoś wyjątkowego – produktu, 
-            który nie tylko działa, ale też zachwyca.
+            Pełnię hybrydowe role zgodnie z zapotrzebowaniem projektu: Project Manager, PM Support, 
+            Business Analyst, Account Manager. Prowadzę spotkania statusowe oraz skutecznie 
+            komunikuję się z zespołem projektowym i interesariuszami.
           </p>
           <p>
-            Poza kodowaniem interesuję się architekturą systemów, zarządzaniem zespołami 
-            technicznymi i mentorowanie młodszych programistów.
+            Interesuję się inwestycjami, ekonomią, kryptowalutami, zarządzaniem i analizą danych. 
+            W wolnym czasie śledzę Formułę 1, futbol amerykański, gram w bilard i jeżdżę na rowerze górskim.
           </p>
         </motion.div>
 
@@ -56,10 +56,10 @@ const AboutSection = () => {
           className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16"
         >
           {[
-            { value: "10+", label: "Lat doświadczenia" },
-            { value: "50+", label: "Zrealizowanych projektów" },
-            { value: "20+", label: "Zadowolonych klientów" },
-            { value: "5", label: "Krajów współpracy" },
+            { value: "6+", label: "Lat doświadczenia" },
+            { value: "200+", label: "Przeszkolonych pracowników" },
+            { value: "4", label: "Role w projektach" },
+            { value: "2", label: "Certyfikaty zawodowe" },
           ].map((stat, index) => (
             <div key={index} className="text-center">
               <div className="text-4xl md:text-5xl font-bold text-accent mb-2">{stat.value}</div>

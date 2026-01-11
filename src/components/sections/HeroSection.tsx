@@ -25,7 +25,7 @@ const HeroSection = () => {
           transition={{ delay: 0.3, duration: 0.8 }}
           className="text-5xl md:text-7xl lg:text-8xl font-bold text-foreground mb-6 tracking-tight"
         >
-          Imię Nazwisko
+          Filip Pira
         </motion.h1>
         
         <motion.p 
@@ -34,7 +34,7 @@ const HeroSection = () => {
           transition={{ delay: 0.5, duration: 0.8 }}
           className="text-xl md:text-2xl text-muted-foreground mb-4"
         >
-          Senior Software Engineer
+          IT PM Support | Business Analyst
         </motion.p>
         
         <motion.p 
@@ -43,8 +43,8 @@ const HeroSection = () => {
           transition={{ delay: 0.6, duration: 0.8 }}
           className="text-lg text-muted-foreground/80 max-w-2xl mx-auto mb-12"
         >
-          Tworzę rozwiązania, które łączą elegancki design z solidną architekturą. 
-          10+ lat doświadczenia w budowaniu produktów cyfrowych.
+          Wsparcie projektów IT z doświadczeniem w analizie biznesowej, zarządzaniu projektami 
+          i współpracy z klientami strategicznymi w sektorze BaaS.
         </motion.p>
 
         <motion.div 
