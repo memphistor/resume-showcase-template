@@ -236,8 +236,12 @@ const ExperienceSection = () => {
                 className="w-full p-6 flex items-center justify-between hover:bg-secondary/50 transition-colors duration-300"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                    <Building2 className="w-7 h-7 text-accent" />
+                  <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    {company.logo ? (
+                      <img src={company.logo} alt={`${company.name} logo`} className="w-10 h-10 object-contain" />
+                    ) : (
+                      <Building2 className="w-7 h-7 text-accent" />
+                    )}
                   </div>
                   <div className="text-left">
                     <h3 className="text-xl font-semibold text-foreground">
