@@ -1,15 +1,25 @@
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, User } from "lucide-react";
 
 const HeroSection = () => {
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center relative px-6">
+    <section className="min-h-screen flex flex-col items-center justify-center relative px-6 pt-20">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="text-center max-w-4xl mx-auto"
       >
+        {/* Profile Photo Placeholder */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.1, duration: 0.6 }}
+          className="w-32 h-32 md:w-40 md:h-40 mx-auto mb-8 rounded-full bg-accent/10 border-4 border-accent/30 flex items-center justify-center overflow-hidden"
+        >
+          {/* Replace with actual photo: <img src="/your-photo.jpg" alt="Filip Pira" className="w-full h-full object-cover" /> */}
+          <User className="w-16 h-16 md:w-20 md:h-20 text-accent/50" />
+        </motion.div>
         <motion.span 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
