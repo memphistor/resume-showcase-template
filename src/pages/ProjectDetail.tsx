@@ -283,6 +283,14 @@ const ProjectDetail = () => {
                 className="bg-accent text-accent-foreground hover:bg-accent/90"
                 onClick={() => {
                   window.location.href = "/#contact";
+                  setTimeout(() => {
+                    const element = document.getElementById('contact');
+                    if (element) {
+                      const offset = 80;
+                      const top = element.getBoundingClientRect().top + window.scrollY - offset;
+                      window.scrollTo({ top, behavior: 'smooth' });
+                    }
+                  }, 100);
                 }}
               >
                 Skontaktuj się
