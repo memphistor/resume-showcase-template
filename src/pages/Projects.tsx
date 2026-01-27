@@ -138,11 +138,23 @@ const Projects = () => {
             <p className="text-muted-foreground mb-8">
               Skontaktuj się ze mną, aby omówić możliwości współpracy.
             </p>
-            <Link to="/#contact">
-              <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                Skontaktuj się
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              className="bg-accent text-accent-foreground hover:bg-accent/90"
+              onClick={() => {
+                window.location.href = "/#contact";
+                setTimeout(() => {
+                  const element = document.getElementById('contact');
+                  if (element) {
+                    const offset = 80;
+                    const top = element.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                  }
+                }, 100);
+              }}
+            >
+              Skontaktuj się
+            </Button>
           </motion.div>
         </div>
       </section>
