@@ -5,6 +5,13 @@ import { Award, BookOpen } from "lucide-react";
 
 const education = [
   {
+    icon: BookOpen,
+    year: "2015-2019",
+    title: "Studia licencjackie",
+    institution: "Uniwersytet (uzupełnij nazwę uczelni)",
+    description: "Kierunek studiów (uzupełnij kierunek i specjalizację).",
+  },
+  {
     icon: Award,
     year: "Sierpień 2023",
     title: "Entry Certificate in Business Analysis (ECBA)",
