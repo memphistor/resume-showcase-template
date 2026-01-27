@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Menu, X, Download, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,13 +15,6 @@ const navLinks = [
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const { scrollY } = useScroll();
-  
-  const backgroundColor = useTransform(
-    scrollY,
-    [0, 100],
-    ["hsl(var(--background) / 0)", "hsl(var(--background) / 0.95)"]
-  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,10 +42,11 @@ const Navigation = () => {
 
   return (
     <>
-      <motion.nav
-        style={{ backgroundColor }}
+      <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "backdrop-blur-md border-b border-border/50 shadow-sm" : ""
+          isScrolled 
+            ? "bg-background/95 backdrop-blur-md border-b border-border/50 shadow-sm" 
+            : "bg-transparent"
         }`}
       >
         <div className="max-w-6xl mx-auto px-6">
@@ -126,7 +120,7 @@ const Navigation = () => {
             </button>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Menu */}
       <motion.div
