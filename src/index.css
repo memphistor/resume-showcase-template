@@ -12,7 +12,7 @@
     --background: 0 0% 100%;
     --foreground: 0 0% 15%;
 
-    --card: 0 0% 98%;
+    --card: 0 0% 100%;
     --card-foreground: 0 0% 15%;
 
     --popover: 0 0% 100%;
@@ -21,10 +21,10 @@
     --primary: 0 0% 15%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 45 10% 95%;
+    --secondary: 45 8% 88%;
     --secondary-foreground: 0 0% 20%;
 
-    --muted: 45 10% 92%;
+    --muted: 45 8% 85%;
     --muted-foreground: 0 0% 40%;
 
     /* Golden/Amber accent like CV - #E5A125 equivalent */
