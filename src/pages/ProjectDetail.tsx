@@ -278,14 +278,18 @@ const ProjectDetail = () => {
               Chętnie opowiem więcej o moich doświadczeniach i projektach.
             </p>
             <div className="flex gap-4 justify-center">
-              <Link to="/#contact">
-                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                  Skontaktuj się
-                </Button>
-              </Link>
-              <Link to="/#experience">
+              <Button 
+                size="lg" 
+                className="bg-accent text-accent-foreground hover:bg-accent/90"
+                onClick={() => {
+                  window.location.href = "/#contact";
+                }}
+              >
+                Skontaktuj się
+              </Button>
+              <Link to="/projekty">
                 <Button size="lg" variant="outline">
-                  Zobacz więcej projektów
+                  Zobacz wszystkie projekty
                 </Button>
               </Link>
             </div>
