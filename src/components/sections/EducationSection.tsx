@@ -8,8 +8,8 @@ const education = [
     icon: BookOpen,
     year: "2015-2019",
     title: "Studia licencjackie",
-    institution: "Uniwersytet (uzupełnij nazwę uczelni)",
-    description: "Kierunek studiów (uzupełnij kierunek i specjalizację).",
+    institution: "Politechnika",
+    description: "Podaj kierunek studiów i specjalizację w kolejnej wiadomości.",
   },
   {
     icon: Award,
