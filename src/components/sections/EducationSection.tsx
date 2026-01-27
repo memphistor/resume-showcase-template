@@ -7,9 +7,9 @@ const education = [
   {
     icon: BookOpen,
     year: "2015-2019",
-    title: "Studia licencjackie",
-    institution: "Politechnika",
-    description: "Podaj kierunek studiów i specjalizację w kolejnej wiadomości.",
+    title: "Inżynier Budownictwa Lądowego",
+    institution: "Politechnika Łódzka",
+    description: "Wydział Budownictwa, Architektury i Inżynierii Środowiska. Kierunek: Budownictwo.",
   },
   {
     icon: Award,
