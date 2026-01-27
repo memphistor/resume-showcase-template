@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Building2, Calendar, CheckCircle, Lightbulb, Target, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +10,10 @@ import ThemeToggle from "@/components/ThemeToggle";
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
   const project = id ? getProjectById(id) : undefined;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
 
   if (!project) {
     return (

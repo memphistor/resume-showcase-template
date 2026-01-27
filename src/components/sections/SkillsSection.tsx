@@ -117,7 +117,7 @@ const SkillsSection = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.2 + categoryIndex * 0.1 }}
-                className="bg-card border border-border rounded-2xl p-6 hover:border-accent/50 transition-colors duration-300"
+                className="bg-card border border-border rounded-2xl p-6"
               >
                 <h4 className="text-lg font-semibold text-foreground mb-4">{category.title}</h4>
                 <div className="flex flex-wrap gap-2">
@@ -156,7 +156,7 @@ const SkillsSection = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.45 + categoryIndex * 0.1 }}
-                className="bg-card border border-border rounded-2xl p-6 hover:border-accent/50 transition-colors duration-300"
+                className="bg-card border border-border rounded-2xl p-6"
               >
                 <h4 className="text-lg font-semibold text-foreground mb-4">{category.title}</h4>
                 <div className="flex flex-wrap gap-2">
@@ -194,7 +194,7 @@ const SkillsSection = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.65 + categoryIndex * 0.1 }}
-                className="bg-card border border-border rounded-2xl p-6 hover:border-accent/50 transition-colors duration-300"
+                className="bg-card border border-border rounded-2xl p-6"
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center">
