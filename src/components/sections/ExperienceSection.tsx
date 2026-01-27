@@ -5,7 +5,9 @@ import { Building2, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-
+import vodenoLogo from "@/assets/logos/vodeno-logo.svg";
+import targetproLogo from "@/assets/logos/targetpro-logo.svg";
+import gabiLogo from "@/assets/logos/gabi-logo.svg";
 interface Project {
   id: string;
   name: string;
@@ -33,6 +35,7 @@ interface Company {
 const companies: Company[] = [
   {
     name: "Vodeno",
+    logo: vodenoLogo,
     period: "Październik 2023 – Obecnie",
     totalTime: "1 rok 3 mies.",
     description: "Firma oferująca rozwiązania Banking-as-a-Service dla klientów strategicznych.",
@@ -69,6 +72,7 @@ const companies: Company[] = [
   },
   {
     name: "TargetPro",
+    logo: targetproLogo,
     period: "Wrzesień 2022 – Lipiec 2023",
     totalTime: "11 mies.",
     description: "Firma specjalizująca się w rozwiązaniach sprzedażowych i analityce.",
@@ -125,6 +129,7 @@ const companies: Company[] = [
   },
   {
     name: "Gabi Personal Insurance Agency",
+    logo: gabiLogo,
     period: "2018 – 2021",
     totalTime: "4 lata",
     description: "Startup technologiczny z Doliny Krzemowej - insurtech.",
