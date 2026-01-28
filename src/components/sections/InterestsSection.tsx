@@ -10,48 +10,50 @@ import {
   Bike,
   Target
 } from "lucide-react";
-
-const interests = [
-  {
-    icon: TrendingUp,
-    title: "Inwestycje",
-    description: "Aktywne zarządzanie portfelem inwestycyjnym i analiza rynków finansowych",
-  },
-  {
-    icon: Bitcoin,
-    title: "Kryptowaluty",
-    description: "Śledzenie trendów blockchain, DeFi i analiza on-chain",
-  },
-  {
-    icon: BarChart3,
-    title: "Ekonomia i dane",
-    description: "Analiza makroekonomiczna i wizualizacja danych",
-  },
-  {
-    icon: Car,
-    title: "Formuła 1",
-    description: "Pasjonat motorsportu, strategii wyścigowych i technologii",
-  },
-  {
-    icon: Trophy,
-    title: "Futbol amerykański",
-    description: "Kibic NFL, analiza taktyk i strategii gry",
-  },
-  {
-    icon: Target,
-    title: "Bilard",
-    description: "Rekreacyjna gra w bilard i doskonalenie techniki",
-  },
-  {
-    icon: Bike,
-    title: "Kolarstwo górskie",
-    description: "Aktywność na świeżym powietrzu i eksploracja tras MTB",
-  },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const InterestsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useLanguage();
+
+  const interests = [
+    {
+      icon: TrendingUp,
+      titleKey: "interests.investments",
+      descriptionKey: "interests.investments.desc",
+    },
+    {
+      icon: Bitcoin,
+      titleKey: "interests.crypto",
+      descriptionKey: "interests.crypto.desc",
+    },
+    {
+      icon: BarChart3,
+      titleKey: "interests.economics",
+      descriptionKey: "interests.economics.desc",
+    },
+    {
+      icon: Car,
+      titleKey: "interests.f1",
+      descriptionKey: "interests.f1.desc",
+    },
+    {
+      icon: Trophy,
+      titleKey: "interests.nfl",
+      descriptionKey: "interests.nfl.desc",
+    },
+    {
+      icon: Target,
+      titleKey: "interests.billiards",
+      descriptionKey: "interests.billiards.desc",
+    },
+    {
+      icon: Bike,
+      titleKey: "interests.mtb",
+      descriptionKey: "interests.mtb.desc",
+    },
+  ];
 
   return (
     <section id="interests" className="py-32 px-6 bg-secondary/30">
@@ -62,7 +64,7 @@ const InterestsSection = () => {
           transition={{ duration: 0.6 }}
           className="inline-block text-accent text-sm font-medium tracking-wider uppercase mb-4"
         >
-          Zainteresowania
+          {t("interests.label")}
         </motion.span>
 
         <motion.h2
@@ -71,7 +73,7 @@ const InterestsSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight"
         >
-          Poza pracą
+          {t("interests.title")}
         </motion.h2>
 
         <motion.p
@@ -80,8 +82,7 @@ const InterestsSection = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg text-muted-foreground mb-12 max-w-2xl"
         >
-          Moje pasje i zainteresowania, które rozwijam w wolnym czasie i które wpływają 
-          na mój sposób myślenia analitycznego.
+          {t("interests.description")}
         </motion.p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -99,10 +100,10 @@ const InterestsSection = () => {
                   <Icon className="w-6 h-6 text-accent" />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">
-                  {interest.title}
+                  {t(interest.titleKey)}
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  {interest.description}
+                  {t(interest.descriptionKey)}
                 </p>
               </motion.div>
             );

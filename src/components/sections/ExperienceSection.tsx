@@ -5,188 +5,190 @@ import { Building2, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
 import vodenoLogo from "@/assets/logos/vodeno-logo.svg";
 import targetproLogo from "@/assets/logos/targetpro-logo.svg";
 import gabiLogo from "@/assets/logos/gabi-logo.svg";
+
 interface Project {
   id: string;
-  name: string;
-  role: string;
+  nameKey: string;
+  roleKey: string;
   technologies: string[];
-  shortResult: string;
+  resultKey: string;
 }
 
 interface Position {
-  title: string;
-  period: string;
-  responsibilities: string[];
+  titleKey: string;
+  periodKey: string;
+  responsibilityKeys: string[];
   projects: Project[];
 }
 
 interface Company {
-  name: string;
+  nameKey: string;
   logo?: string;
-  period: string;
-  totalTime: string;
-  description: string;
+  periodKey: string;
+  totalTimeKey: string;
+  descriptionKey: string;
   positions: Position[];
 }
 
 const companies: Company[] = [
   {
-    name: "Vodeno",
+    nameKey: "exp.vodeno.name",
     logo: vodenoLogo,
-    period: "Październik 2023 – Obecnie",
-    totalTime: "1 rok 3 mies.",
-    description: "Firma oferująca rozwiązania Banking-as-a-Service dla klientów strategicznych.",
+    periodKey: "exp.vodeno.period",
+    totalTimeKey: "exp.vodeno.totalTime",
+    descriptionKey: "exp.vodeno.description",
     positions: [
       {
-        title: "IT PM Support",
-        period: "Październik 2023 – Obecnie",
-        responsibilities: [
-          "Zaangażowanie w kluczowe projekty, w tym dla klientów strategicznych w obszarze BaaS",
-          "Pełnienie hybrydowych ról: PM, PM Support, Business Analyst, Account Manager",
-          "Prowadzenie spotkań statusowych i komunikacja z zespołem i interesariuszami",
-          "Przygotowywanie prezentacji i raportów dla zarządu podczas spotkań komitetu sterującego",
-          "Zbieranie wymagań i tworzenie szczegółowych raportów i analiz",
-          "Praca w metodyce zwinnej Scrumban",
+        titleKey: "exp.vodeno.pos1.title",
+        periodKey: "exp.vodeno.pos1.period",
+        responsibilityKeys: [
+          "exp.vodeno.pos1.resp1",
+          "exp.vodeno.pos1.resp2",
+          "exp.vodeno.pos1.resp3",
+          "exp.vodeno.pos1.resp4",
+          "exp.vodeno.pos1.resp5",
+          "exp.vodeno.pos1.resp6",
         ],
         projects: [
           {
             id: "vodeno-baas-clients",
-            name: "Projekty dla klientów strategicznych BaaS",
-            role: "PM Support / Business Analyst",
+            nameKey: "exp.vodeno.proj1.name",
+            roleKey: "exp.vodeno.proj1.role",
             technologies: ["Google Workspace", "Confluence", "Jira", "Developerhub"],
-            shortResult: "Zwiększenie zakresu odpowiedzialności do PM Support",
+            resultKey: "exp.vodeno.proj1.result",
           },
           {
             id: "vodeno-pm-projects",
-            name: "Krótkoterminowe projekty PM",
-            role: "Project Manager",
+            nameKey: "exp.vodeno.proj2.name",
+            roleKey: "exp.vodeno.proj2.role",
             technologies: ["Jira", "Confluence", "Google Workspace"],
-            shortResult: "Poprowadzenie z sukcesem dwóch projektów w roli PM",
+            resultKey: "exp.vodeno.proj2.result",
           },
         ],
       },
     ],
   },
   {
-    name: "TargetPro",
+    nameKey: "exp.targetpro.name",
     logo: targetproLogo,
-    period: "Wrzesień 2022 – Lipiec 2023",
-    totalTime: "11 mies.",
-    description: "Firma specjalizująca się w rozwiązaniach sprzedażowych i analityce.",
+    periodKey: "exp.targetpro.period",
+    totalTimeKey: "exp.targetpro.totalTime",
+    descriptionKey: "exp.targetpro.description",
     positions: [
       {
-        title: "Sales Analyst",
-        period: "Wrzesień 2022 – Lipiec 2023",
-        responsibilities: [
-          "Przygotowywanie ogólnopolskich raportów sprzedażowych",
-          "Zbieranie wymagań i przygotowywanie raportów ad hoc",
-          "Administracja bazą danych i zadania ETL",
-          "Tworzenie automatyzacji VBA, Power Query, Power Automate",
-          "Wsparcie techniczne dla przedstawicieli handlowych",
+        titleKey: "exp.targetpro.pos1.title",
+        periodKey: "exp.targetpro.pos1.period",
+        responsibilityKeys: [
+          "exp.targetpro.pos1.resp1",
+          "exp.targetpro.pos1.resp2",
+          "exp.targetpro.pos1.resp3",
+          "exp.targetpro.pos1.resp4",
+          "exp.targetpro.pos1.resp5",
         ],
         projects: [
           {
             id: "targetpro-reporting",
-            name: "Optymalizacja raportowania sprzedażowego",
-            role: "Sales Analyst",
+            nameKey: "exp.targetpro.proj1.name",
+            roleKey: "exp.targetpro.proj1.role",
             technologies: ["Excel", "VBA", "Power Query", "Power Automate", "SQL"],
-            shortResult: "Skrócenie czasu przygotowywania raportów o 90%",
+            resultKey: "exp.targetpro.proj1.result",
           },
         ],
       },
     ],
   },
   {
-    name: "Samozatrudnienie",
-    period: "Maj 2021 – Wrzesień 2022",
-    totalTime: "1 rok 5 mies.",
-    description: "Aktywne inwestowanie i trading na rynkach finansowych.",
+    nameKey: "exp.self.name",
+    periodKey: "exp.self.period",
+    totalTimeKey: "exp.self.totalTime",
+    descriptionKey: "exp.self.description",
     positions: [
       {
-        title: "Spekulant / Trader",
-        period: "Maj 2021 – Wrzesień 2022",
-        responsibilities: [
-          "Zawieranie transakcji na rynku spot, futures i CFD",
-          "Stosowanie analizy fundamentalnej, technicznej, sentymentu i on-chain",
-          "Przygotowywanie scenariuszy rozegrań",
-          "Zarządzanie kapitałem i ryzykiem",
-          "Korzystanie z możliwości środowiska De-Fi",
+        titleKey: "exp.self.pos1.title",
+        periodKey: "exp.self.pos1.period",
+        responsibilityKeys: [
+          "exp.self.pos1.resp1",
+          "exp.self.pos1.resp2",
+          "exp.self.pos1.resp3",
+          "exp.self.pos1.resp4",
+          "exp.self.pos1.resp5",
         ],
         projects: [
           {
             id: "trading-risk-management",
-            name: "Rozwój kompetencji tradingowych",
-            role: "Trader",
-            technologies: ["Analiza techniczna", "TradingView", "De-Fi", "Blockchain"],
-            shortResult: "Rozwój zdolności analitycznych i zarządzania ryzykiem",
+            nameKey: "exp.self.proj1.name",
+            roleKey: "exp.self.proj1.role",
+            technologies: ["Technical Analysis", "TradingView", "De-Fi", "Blockchain"],
+            resultKey: "exp.self.proj1.result",
           },
         ],
       },
     ],
   },
   {
-    name: "Gabi Personal Insurance Agency",
+    nameKey: "exp.gabi.name",
     logo: gabiLogo,
-    period: "2018 – 2021",
-    totalTime: "4 lata",
-    description: "Startup technologiczny z Doliny Krzemowej - insurtech.",
+    periodKey: "exp.gabi.period",
+    totalTimeKey: "exp.gabi.totalTime",
+    descriptionKey: "exp.gabi.description",
     positions: [
       {
-        title: "Quality Assurance Analyst / Team Leader",
-        period: "2020 – 2021",
-        responsibilities: [
-          "Praca nad rozwojem wewnętrznego systemu szkoleniowego i audytowego",
-          "Reorganizacja podejścia szkoleniowego na 100% zdalnie",
-          "Audyt jakości pracy zespołów operacyjnych",
+        titleKey: "exp.gabi.pos1.title",
+        periodKey: "exp.gabi.pos1.period",
+        responsibilityKeys: [
+          "exp.gabi.pos1.resp1",
+          "exp.gabi.pos1.resp2",
+          "exp.gabi.pos1.resp3",
         ],
         projects: [
           {
             id: "gabi-remote-training",
-            name: "Reorganizacja systemu szkoleniowego",
-            role: "Quality Assurance Analyst",
-            technologies: ["Systemy szkoleniowe", "Dokumentacja", "Audyt"],
-            shortResult: "Transformacja szkoleń na model 100% zdalny",
+            nameKey: "exp.gabi.proj1.name",
+            roleKey: "exp.gabi.proj1.role",
+            technologies: ["Training Systems", "Documentation", "Audit"],
+            resultKey: "exp.gabi.proj1.result",
           },
         ],
       },
       {
-        title: "QA Analyst / Trainer",
-        period: "2019 – 2020",
-        responsibilities: [
-          "Udział w rozwijaniu polskiego zespołu z 20 do 200 pracowników",
-          "Zbudowanie procesu szkoleniowego z certyfikacją wewnętrzną",
-          "Przeprowadzenie ok. 100 szkoleń wdrożeniowych",
-          "Zarządzanie nowymi zespołami podczas on-boardingu",
+        titleKey: "exp.gabi.pos2.title",
+        periodKey: "exp.gabi.pos2.period",
+        responsibilityKeys: [
+          "exp.gabi.pos2.resp1",
+          "exp.gabi.pos2.resp2",
+          "exp.gabi.pos2.resp3",
+          "exp.gabi.pos2.resp4",
         ],
         projects: [
           {
             id: "gabi-team-scaling",
-            name: "Skalowanie zespołu operacyjnego",
-            role: "QA Analyst / Trainer",
-            technologies: ["Dokumentacja", "Szkolenia", "Certyfikacja", "Audyt"],
-            shortResult: "Rozbudowa zespołu z 20 do 200 pracowników",
+            nameKey: "exp.gabi.proj2.name",
+            roleKey: "exp.gabi.proj2.role",
+            technologies: ["Documentation", "Training", "Certification", "Audit"],
+            resultKey: "exp.gabi.proj2.result",
           },
         ],
       },
       {
-        title: "Business/System Analyst",
-        period: "2018",
-        responsibilities: [
-          "Dołączenie do startupu z Doliny Krzemowej",
-          "Przygotowanie i przeprowadzenie programu szkoleniowego dla pierwszych 20 pracowników",
-          "Praca na elastycznym stanowisku łączącym różne role",
-          "Budowa i rozwój procesu szkoleniowego i operacyjnego",
+        titleKey: "exp.gabi.pos3.title",
+        periodKey: "exp.gabi.pos3.period",
+        responsibilityKeys: [
+          "exp.gabi.pos3.resp1",
+          "exp.gabi.pos3.resp2",
+          "exp.gabi.pos3.resp3",
+          "exp.gabi.pos3.resp4",
         ],
         projects: [
           {
             id: "gabi-poland-launch",
-            name: "Uruchomienie oddziału Gabi Polska",
-            role: "Analityk biznesowo-systemowy / Team Leader",
-            technologies: ["Dokumentacja", "Systemy ubezpieczeniowe USA", "Szkolenia"],
-            shortResult: "Przeszkolenie pierwszych 20 pracowników",
+            nameKey: "exp.gabi.proj3.name",
+            roleKey: "exp.gabi.proj3.role",
+            technologies: ["Documentation", "US Insurance Systems", "Training"],
+            resultKey: "exp.gabi.proj3.result",
           },
         ],
       },
@@ -198,6 +200,7 @@ const ExperienceSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [expandedCompanies, setExpandedCompanies] = useState<number[]>([0]);
+  const { t } = useLanguage();
 
   const toggleCompany = (index: number) => {
     setExpandedCompanies((prev) =>
@@ -214,7 +217,7 @@ const ExperienceSection = () => {
           transition={{ duration: 0.6 }}
           className="inline-block text-accent text-sm font-medium tracking-wider uppercase mb-4"
         >
-          Doświadczenie
+          {t("exp.label")}
         </motion.span>
 
         <motion.h2
@@ -223,7 +226,7 @@ const ExperienceSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold text-foreground mb-16 leading-tight"
         >
-          Moja ścieżka kariery
+          {t("exp.title")}
         </motion.h2>
 
         <div className="space-y-6">
@@ -243,20 +246,20 @@ const ExperienceSection = () => {
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0 overflow-hidden">
                     {company.logo ? (
-                      <img src={company.logo} alt={`${company.name} logo`} className="w-10 h-10 object-contain" />
+                      <img src={company.logo} alt={`${t(company.nameKey)} logo`} className="w-10 h-10 object-contain" />
                     ) : (
                       <Building2 className="w-7 h-7 text-accent" />
                     )}
                   </div>
                   <div className="text-left">
                     <h3 className="text-xl font-semibold text-foreground">
-                      {company.name}
+                      {t(company.nameKey)}
                     </h3>
                     <p className="text-muted-foreground text-sm mt-1">
-                      {company.period} · {company.totalTime}
+                      {t(company.periodKey)} · {t(company.totalTimeKey)}
                     </p>
                     <p className="text-muted-foreground text-sm mt-1 hidden md:block">
-                      {company.description}
+                      {t(company.descriptionKey)}
                     </p>
                   </div>
                 </div>
@@ -291,22 +294,22 @@ const ExperienceSection = () => {
 
                         <div className="mb-4">
                           <h4 className="text-lg font-semibold text-foreground">
-                            {position.title}
+                            {t(position.titleKey)}
                           </h4>
                           <p className="text-accent text-sm font-medium">
-                            {position.period}
+                            {t(position.periodKey)}
                           </p>
                         </div>
 
                         {/* Responsibilities */}
                         <ul className="space-y-1 mb-6">
-                          {position.responsibilities.map((resp, respIndex) => (
+                          {position.responsibilityKeys.map((respKey, respIndex) => (
                             <li
                               key={respIndex}
                               className="text-muted-foreground text-sm flex items-start gap-2"
                             >
                               <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground mt-1.5 flex-shrink-0" />
-                              {resp}
+                              {t(respKey)}
                             </li>
                           ))}
                         </ul>
@@ -314,7 +317,7 @@ const ExperienceSection = () => {
                         {/* Projects */}
                         <div className="space-y-4">
                           <p className="text-sm font-medium text-foreground uppercase tracking-wider">
-                            Projekty
+                            {t("exp.projects")}
                           </p>
                           {position.projects.map((project, projIndex) => (
                             <div
@@ -324,13 +327,13 @@ const ExperienceSection = () => {
                               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                                 <div className="flex-1">
                                   <h5 className="font-semibold text-foreground">
-                                    {project.name}
+                                    {t(project.nameKey)}
                                   </h5>
                                   <p className="text-sm text-muted-foreground mt-1">
-                                    {project.role}
+                                    {t(project.roleKey)}
                                   </p>
                                   <p className="text-sm text-accent mt-2">
-                                    → {project.shortResult}
+                                    → {t(project.resultKey)}
                                   </p>
                                   <div className="flex flex-wrap gap-1.5 mt-3">
                                     {project.technologies.map((tech, techIndex) => (
@@ -350,7 +353,7 @@ const ExperienceSection = () => {
                                     size="sm"
                                     className="self-start flex items-center gap-2 hover:border-accent hover:text-accent transition-colors"
                                   >
-                                    Case Study
+                                    {t("exp.caseStudy")}
                                     <ExternalLink className="w-3 h-3" />
                                   </Button>
                                 </Link>
@@ -376,7 +379,7 @@ const ExperienceSection = () => {
         >
           <Link to="/projekty">
             <Button variant="outline" size="lg" className="gap-2">
-              Zobacz wszystkie projekty
+              {t("exp.viewAll")}
               <ExternalLink className="w-4 h-4" />
             </Button>
           </Link>

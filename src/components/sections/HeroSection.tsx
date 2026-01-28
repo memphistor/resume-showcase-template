@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
 import { ArrowDown, User } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const HeroSection = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="min-h-screen flex flex-col items-center justify-center relative px-6 pt-20">
       <motion.div
@@ -26,7 +29,7 @@ const HeroSection = () => {
           transition={{ delay: 0.2, duration: 0.6 }}
           className="inline-block px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-8"
         >
-          Dostępny do współpracy
+          {t("hero.available")}
         </motion.span>
         
         <motion.h1 
@@ -35,7 +38,7 @@ const HeroSection = () => {
           transition={{ delay: 0.3, duration: 0.8 }}
           className="text-5xl md:text-7xl lg:text-8xl font-bold text-foreground mb-6 tracking-tight"
         >
-          Filip Pira
+          {t("hero.title")}
         </motion.h1>
         
         <motion.p 
@@ -44,7 +47,7 @@ const HeroSection = () => {
           transition={{ delay: 0.5, duration: 0.8 }}
           className="text-xl md:text-2xl text-muted-foreground mb-4"
         >
-          IT PM Support | Business Analyst
+          {t("hero.subtitle")}
         </motion.p>
         
         <motion.p 
@@ -53,8 +56,7 @@ const HeroSection = () => {
           transition={{ delay: 0.6, duration: 0.8 }}
           className="text-lg text-muted-foreground/80 max-w-2xl mx-auto mb-12"
         >
-          Wsparcie projektów IT z doświadczeniem w analizie biznesowej, zarządzaniu projektami 
-          i współpracy z klientami strategicznymi w sektorze BaaS.
+          {t("hero.description")}
         </motion.p>
 
         <motion.div 
@@ -71,7 +73,7 @@ const HeroSection = () => {
             }}
             className="px-8 py-4 bg-accent text-accent-foreground font-medium rounded-full hover:bg-accent/90 transition-all duration-300 hover:scale-105"
           >
-            Zobacz doświadczenie
+            {t("hero.viewExperience")}
           </a>
           <a 
             href="#contact" 
@@ -86,7 +88,7 @@ const HeroSection = () => {
             }}
             className="px-8 py-4 border border-border text-foreground font-medium rounded-full hover:bg-secondary transition-all duration-300 hover:scale-105"
           >
-            Kontakt
+            {t("hero.contact")}
           </a>
         </motion.div>
       </motion.div>

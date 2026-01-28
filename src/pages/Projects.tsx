@@ -4,15 +4,18 @@ import { ArrowLeft, ArrowRight, Building2, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { projects } from "@/data/projects";
-import ThemeToggle from "@/components/ThemeToggle";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Projects = () => {
+  const { t, language } = useLanguage();
+
   // Group projects by company
   const projectsByCompany = projects.reduce((acc, project) => {
-    if (!acc[project.company]) {
-      acc[project.company] = [];
+    const companyName = language === "en" && project.companyEn ? project.companyEn : project.company;
+    if (!acc[companyName]) {
+      acc[companyName] = [];
     }
-    acc[project.company].push(project);
+    acc[companyName].push(project);
     return acc;
   }, {} as Record<string, typeof projects>);
 
@@ -24,10 +27,9 @@ const Projects = () => {
           <Link to="/">
             <Button variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="w-4 h-4" />
-              Strona główna
+              {t("projects.back")}
             </Button>
           </Link>
-          <ThemeToggle />
         </div>
       </header>
 
@@ -40,14 +42,13 @@ const Projects = () => {
             transition={{ duration: 0.6 }}
           >
             <span className="inline-block text-accent text-sm font-medium tracking-wider uppercase mb-4">
-              Portfolio
+              {t("projects.label")}
             </span>
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
-              Moje projekty
+              {t("projects.title")}
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl">
-              Szczegółowe opisy projektów, w których brałem udział. Każdy projekt zawiera 
-              metodę STAR, podejście i kluczowe wnioski.
+              {t("projects.description")}
             </p>
           </motion.div>
         </div>
@@ -82,19 +83,19 @@ const Projects = () => {
                       <div className="group bg-card border border-border rounded-2xl p-6 hover:border-accent/50 transition-all duration-300 h-full flex flex-col">
                         <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
                           <Calendar className="w-4 h-4" />
-                          <span>{project.period}</span>
+                          <span>{language === "en" && project.periodEn ? project.periodEn : project.period}</span>
                         </div>
                         
                         <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">
-                          {project.name}
+                          {language === "en" && project.nameEn ? project.nameEn : project.name}
                         </h3>
                         
                         <p className="text-accent font-medium text-sm mb-3">
-                          {project.role}
+                          {language === "en" && project.roleEn ? project.roleEn : project.role}
                         </p>
                         
                         <p className="text-muted-foreground text-sm mb-4 flex-grow">
-                          → {project.shortResult}
+                          → {language === "en" && project.shortResultEn ? project.shortResultEn : project.shortResult}
                         </p>
                         
                         <div className="flex flex-wrap gap-1.5 mb-4">
@@ -111,7 +112,7 @@ const Projects = () => {
                         </div>
                         
                         <div className="flex items-center gap-2 text-accent font-medium text-sm group-hover:gap-3 transition-all">
-                          <span>Zobacz szczegóły</span>
+                          <span>{t("projects.viewDetails")}</span>
                           <ArrowRight className="w-4 h-4" />
                         </div>
                       </div>
@@ -133,10 +134,10 @@ const Projects = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
           >
             <h2 className="text-2xl font-bold text-foreground mb-4">
-              Chcesz dowiedzieć się więcej?
+              {t("projects.wantMore")}
             </h2>
             <p className="text-muted-foreground mb-8">
-              Skontaktuj się ze mną, aby omówić możliwości współpracy.
+              {t("projects.wantMoreDesc")}
             </p>
             <Button 
               size="lg" 
@@ -153,7 +154,7 @@ const Projects = () => {
                 }, 100);
               }}
             >
-              Skontaktuj się
+              {t("projects.contact")}
             </Button>
           </motion.div>
         </div>
@@ -163,7 +164,7 @@ const Projects = () => {
       <footer className="py-8 px-6 border-t border-border">
         <div className="max-w-6xl mx-auto text-center">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Filip Pira. Wszystkie prawa zastrzeżone.
+            © {new Date().getFullYear()} Filip Pira. {t("projects.allRights")}
           </p>
         </div>
       </footer>
