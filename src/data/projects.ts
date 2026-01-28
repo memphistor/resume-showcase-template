@@ -1,13 +1,24 @@
 export interface ProjectDetail {
   id: string;
   name: string;
+  nameEn?: string;
   role: string;
+  roleEn?: string;
   company: string;
+  companyEn?: string;
   period: string;
+  periodEn?: string;
   technologies: string[];
   shortResult: string;
+  shortResultEn?: string;
   heroImage?: string;
   star: {
+    situation: string;
+    task: string;
+    action: string;
+    result: string;
+  };
+  starEn?: {
     situation: string;
     task: string;
     action: string;
@@ -19,22 +30,39 @@ export interface ProjectDetail {
     keyAchievements: string[];
     lessonsLearned: string[];
   };
+  detailsEn?: {
+    challenge: string;
+    approach: string[];
+    keyAchievements: string[];
+    lessonsLearned: string[];
+  };
 }
 
 export const projects: ProjectDetail[] = [
   {
     id: "vodeno-baas-clients",
     name: "Projekty dla klientów strategicznych BaaS",
+    nameEn: "Strategic BaaS Client Projects",
     role: "PM Support / Business Analyst",
+    roleEn: "PM Support / Business Analyst",
     company: "Vodeno",
+    companyEn: "Vodeno",
     period: "Październik 2023 – Obecnie",
+    periodEn: "October 2023 – Present",
     technologies: ["Google Workspace", "Confluence", "Jira", "Developerhub", "Document360"],
     shortResult: "Zwiększenie zakresu odpowiedzialności do PM Support",
+    shortResultEn: "Increased scope of responsibility to PM Support",
     star: {
       situation: "Współpraca z klientami strategicznymi (Aion, Credex, InPost) oraz zewnętrznymi audytorami (KPMG) wymagała kompleksowego podejścia do zarządzania projektami w obszarze Banking-as-a-Service.",
       task: "Zapewnienie wsparcia projektowego na najwyższym poziomie, przygotowywanie dokumentacji i raportów dla interesariuszy, skuteczna komunikacja między zespołami.",
       action: "Prowadziłem spotkania statusowe z klientami i zespołami wewnętrznymi. Przygotowywałem prezentacje dla zarządu podczas spotkań komitetu sterującego. Zbierałem wymagania i tworzyłem szczegółowe analizy. Wykorzystywałem narzędzia AI do optymalizacji codziennych zadań i zwiększenia produktywności.",
       result: "Zwiększenie zakresu odpowiedzialności z Account Managera do PM Support. Praca bezpośrednio z Project Management Lead oraz Head of Delivery przy strategicznych projektach w organizacji.",
+    },
+    starEn: {
+      situation: "Collaboration with strategic clients (Aion, Credex, InPost) and external auditors (KPMG) required a comprehensive approach to project management in the Banking-as-a-Service area.",
+      task: "Provide top-level project support, prepare documentation and reports for stakeholders, and ensure effective communication between teams.",
+      action: "I conducted status meetings with clients and internal teams. I prepared presentations for the board during steering committee meetings. I gathered requirements and created detailed analyses. I used AI tools to optimize daily tasks and increase productivity.",
+      result: "Increased scope of responsibility from Account Manager to PM Support. Working directly with Project Management Lead and Head of Delivery on strategic projects in the organization.",
     },
     details: {
       challenge: "Projekty w obszarze BaaS charakteryzują się wysoką złożonością regulacyjną i techniczną. Współpraca z wieloma interesariuszami (klienci, audytorzy, zespoły wewnętrzne) wymagała precyzyjnej koordynacji i komunikacji. Dodatkowo, projekty obejmowały zarówno aspekty biznesowe jak i regulacyjne (programy naprawcze).",
@@ -57,6 +85,29 @@ export const projects: ProjectDetail[] = [
         "Proaktywna komunikacja z interesariuszami zapobiega eskalacji problemów",
         "Automatyzacja rutynowych zadań pozwala skupić się na działaniach o wysokiej wartości",
         "Elastyczność w pełnieniu różnych ról (PM, BA, AM) jest ceniona w dynamicznym środowisku",
+      ],
+    },
+    detailsEn: {
+      challenge: "BaaS projects are characterized by high regulatory and technical complexity. Collaboration with multiple stakeholders (clients, auditors, internal teams) required precise coordination and communication. Additionally, projects covered both business and regulatory aspects (remediation programs).",
+      approach: [
+        "Implementation of a structured approach to status meetings with clearly defined agenda and action items",
+        "Creation of project documentation templates ensuring consistency of messaging",
+        "Using Scrumban methodology for flexible task management",
+        "Implementation of AI tools for automating repetitive tasks and generating reports",
+        "Building client relationships through proactive communication and transparency",
+      ],
+      keyAchievements: [
+        "Promotion from Account Manager to PM Support within the first year",
+        "Direct collaboration with leadership on strategic initiatives",
+        "Successful handling of external audits (KPMG)",
+        "Preparation of steering committee presentations accepted by the board",
+        "Building effective documentation processes for the team",
+      ],
+      lessonsLearned: [
+        "In BaaS projects, understanding regulatory and business context is crucial",
+        "Proactive communication with stakeholders prevents problem escalation",
+        "Automating routine tasks allows focus on high-value activities",
+        "Flexibility in performing different roles (PM, BA, AM) is valued in a dynamic environment",
       ],
     },
   },

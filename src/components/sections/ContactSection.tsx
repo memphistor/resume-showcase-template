@@ -4,11 +4,13 @@ import { useRef } from "react";
 import { Mail, Phone, Linkedin, Copy, Check } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
@@ -26,13 +28,13 @@ const ContactSection = () => {
         setTimeout(() => setCopiedPhone(false), 2000);
       }
       toast({
-        title: "Skopiowano!",
-        description: type === 'email' ? "Adres email skopiowany do schowka" : "Numer telefonu skopiowany do schowka",
+        title: t("contact.copied"),
+        description: type === 'email' ? t("contact.emailCopied") : t("contact.phoneCopied"),
       });
     } catch (err) {
       toast({
-        title: "Błąd",
-        description: "Nie udało się skopiować do schowka",
+        title: t("contact.copyError"),
+        description: t("contact.copyErrorDesc"),
         variant: "destructive",
       });
     }
@@ -41,7 +43,7 @@ const ContactSection = () => {
   const contactInfo = [
     { 
       icon: Mail, 
-      label: "Email", 
+      label: t("contact.email"), 
       value: email, 
       href: `mailto:${email}`,
       copyable: true,
@@ -50,7 +52,7 @@ const ContactSection = () => {
     },
     { 
       icon: Phone, 
-      label: "Telefon", 
+      label: t("contact.phone"), 
       value: phone, 
       href: `tel:${phone.replace(/\s/g, '')}`,
       copyable: true,
@@ -72,7 +74,7 @@ const ContactSection = () => {
           transition={{ duration: 0.6 }}
           className="inline-block text-accent text-sm font-medium tracking-wider uppercase mb-4"
         >
-          Kontakt
+          {t("contact.label")}
         </motion.span>
         
         <motion.h2
@@ -81,7 +83,7 @@ const ContactSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold text-foreground mb-6 leading-tight"
         >
-          Porozmawiajmy o współpracy
+          {t("contact.title")}
         </motion.h2>
 
         <motion.p
@@ -90,8 +92,7 @@ const ContactSection = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-lg text-muted-foreground mb-12 max-w-2xl"
         >
-          Jestem otwarty na nowe wyzwania i możliwości współpracy. Skontaktuj się, 
-          a odpowiem w ciągu 24 godzin.
+          {t("contact.description")}
         </motion.p>
 
         <div className="grid md:grid-cols-2 gap-12">
@@ -123,7 +124,7 @@ const ContactSection = () => {
                     <button
                       onClick={() => handleCopy(item.value, item.type)}
                       className="w-10 h-10 rounded-lg bg-secondary hover:bg-accent/20 flex items-center justify-center transition-all duration-300 group/btn"
-                      aria-label={`Kopiuj ${item.label.toLowerCase()}`}
+                      aria-label={`Copy ${item.label.toLowerCase()}`}
                     >
                       {item.copied ? (
                         <Check className="w-4 h-4 text-green-500" />
@@ -144,7 +145,7 @@ const ContactSection = () => {
             className="flex flex-col justify-between"
           >
             <div>
-              <h3 className="text-lg font-semibold text-foreground mb-4">Social Media</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-4">{t("contact.social")}</h3>
               <div className="flex gap-4">
                 {socialLinks.map((item, index) => {
                   const Icon = item.icon;
@@ -166,9 +167,7 @@ const ContactSection = () => {
 
             <div className="mt-8 p-6 bg-card border border-border rounded-2xl">
               <p className="text-muted-foreground text-sm">
-                💡 <span className="text-foreground font-medium">Pro tip:</span> Preferuję 
-                komunikację mailową dla pierwszego kontaktu. Opisz swój projekt, a wrócę 
-                z konkretnymi propozycjami.
+                💡 <span className="text-foreground font-medium">{t("contact.tip")}</span> {t("contact.tipText")}
               </p>
             </div>
           </motion.div>
