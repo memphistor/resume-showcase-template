@@ -2,21 +2,19 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Menu, X, Download, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/contexts/LanguageContext";
+
+const navLinks = [
+  { href: "#about", label: "O mnie" },
+  { href: "#experience", label: "Doświadczenie" },
+  { href: "#skills", label: "Umiejętności" },
+  { href: "#education", label: "Edukacja" },
+  { href: "#interests", label: "Zainteresowania" },
+  { href: "#contact", label: "Kontakt" },
+];
 
 const Navigation = () => {
-  const { t, language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-
-  const navLinks = [
-    { href: "#about", label: t("nav.about") },
-    { href: "#experience", label: t("nav.experience") },
-    { href: "#skills", label: t("nav.skills") },
-    { href: "#education", label: t("nav.education") },
-    { href: "#interests", label: t("nav.interests") },
-    { href: "#contact", label: t("nav.contact") },
-  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,9 +33,10 @@ const Navigation = () => {
   };
 
   const handleDownloadCV = () => {
+    // Create a link to download CV
     const link = document.createElement("a");
-    link.href = language === "en" ? "/cv-filip-pira-en.pdf" : "/cv-filip-pira.pdf";
-    link.download = language === "en" ? "CV-Filip-Pira-EN.pdf" : "CV-Filip-Pira.pdf";
+    link.href = "/cv-filip-pira.pdf";
+    link.download = "CV-Filip-Pira.pdf";
     link.click();
   };
 
@@ -74,7 +73,7 @@ const Navigation = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              {navLinks.map((link) => (
+              {navLinks.map((link, index) => (
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
@@ -107,7 +106,7 @@ const Navigation = () => {
                 className="gap-2 bg-accent text-accent-foreground hover:bg-accent/90"
               >
                 <Download className="w-4 h-4" />
-                {t("nav.downloadCV")}
+                Pobierz CV
               </Button>
             </motion.div>
 
@@ -115,7 +114,7 @@ const Navigation = () => {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="md:hidden w-10 h-10 flex items-center justify-center text-foreground"
-              aria-label={isOpen ? t("nav.closeMenu") : t("nav.openMenu")}
+              aria-label={isOpen ? "Zamknij menu" : "Otwórz menu"}
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -165,7 +164,7 @@ const Navigation = () => {
               className="gap-2 bg-accent text-accent-foreground hover:bg-accent/90"
             >
               <Download className="w-4 h-4" />
-              {t("nav.downloadCV")}
+              Pobierz CV
             </Button>
           </motion.div>
         </div>

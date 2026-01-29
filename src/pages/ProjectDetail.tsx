@@ -5,12 +5,11 @@ import { ArrowLeft, Building2, Calendar, CheckCircle, Lightbulb, Target, Zap } f
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectById } from "@/data/projects";
-import { useLanguage } from "@/contexts/LanguageContext";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
   const project = id ? getProjectById(id) : undefined;
-  const { t, language } = useLanguage();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -20,30 +19,18 @@ const ProjectDetail = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <h1 className="text-4xl font-bold text-foreground mb-4">{t("projectDetail.notFound")}</h1>
-          <p className="text-muted-foreground mb-8">{t("projectDetail.notFoundDesc")}</p>
+          <h1 className="text-4xl font-bold text-foreground mb-4">Projekt nie znaleziony</h1>
+          <p className="text-muted-foreground mb-8">Przepraszamy, nie znaleźliśmy tego projektu.</p>
           <Link to="/#experience">
             <Button>
               <ArrowLeft className="w-4 h-4 mr-2" />
-              {t("projectDetail.backToExp")}
+              Wróć do doświadczenia
             </Button>
           </Link>
         </div>
       </div>
     );
   }
-
-  // Helper to get localized content
-  const getName = () => language === "en" && project.nameEn ? project.nameEn : project.name;
-  const getRole = () => language === "en" && project.roleEn ? project.roleEn : project.role;
-  const getCompany = () => language === "en" && project.companyEn ? project.companyEn : project.company;
-  const getPeriod = () => language === "en" && project.periodEn ? project.periodEn : project.period;
-  const getShortResult = () => language === "en" && project.shortResultEn ? project.shortResultEn : project.shortResult;
-  const getStar = () => language === "en" && project.starEn ? project.starEn : project.star;
-  const getDetails = () => language === "en" && project.detailsEn ? project.detailsEn : project.details;
-
-  const star = getStar();
-  const details = getDetails();
 
   return (
     <div className="min-h-screen bg-background">
@@ -53,9 +40,10 @@ const ProjectDetail = () => {
           <Link to="/#experience">
             <Button variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="w-4 h-4" />
-              {t("projectDetail.back")}
+              Powrót
             </Button>
           </Link>
+          <ThemeToggle />
         </div>
       </header>
 
@@ -69,22 +57,22 @@ const ProjectDetail = () => {
           >
             <div className="flex items-center gap-3 text-muted-foreground mb-6">
               <Building2 className="w-5 h-5" />
-              <span>{getCompany()}</span>
+              <span>{project.company}</span>
               <span className="text-border">•</span>
               <Calendar className="w-5 h-5" />
-              <span>{getPeriod()}</span>
+              <span>{project.period}</span>
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
-              {getName()}
+              {project.name}
             </h1>
             
             <p className="text-xl text-accent font-medium mb-6">
-              {getRole()}
+              {project.role}
             </p>
             
             <p className="text-2xl text-muted-foreground mb-8">
-              → {getShortResult()}
+              → {project.shortResult}
             </p>
             
             <div className="flex flex-wrap gap-2">
@@ -110,10 +98,10 @@ const ProjectDetail = () => {
               <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
                 <Target className="w-6 h-6 text-accent" />
               </div>
-              <h2 className="text-2xl font-bold text-foreground">{t("projectDetail.challenge")}</h2>
+              <h2 className="text-2xl font-bold text-foreground">Wyzwanie</h2>
             </div>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              {details.challenge}
+              {project.details.challenge}
             </p>
           </motion.div>
         </div>
@@ -127,7 +115,7 @@ const ProjectDetail = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h2 className="text-2xl font-bold text-foreground mb-8">{t("projectDetail.starMethod")}</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-8">Metoda STAR</h2>
             
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-card border border-border rounded-2xl p-6">
@@ -135,9 +123,9 @@ const ProjectDetail = () => {
                   <span className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
                     S
                   </span>
-                  <h3 className="text-lg font-semibold text-foreground">{t("projectDetail.situation")}</h3>
+                  <h3 className="text-lg font-semibold text-foreground">Sytuacja</h3>
                 </div>
-                <p className="text-muted-foreground">{star.situation}</p>
+                <p className="text-muted-foreground">{project.star.situation}</p>
               </div>
               
               <div className="bg-card border border-border rounded-2xl p-6">
@@ -145,9 +133,9 @@ const ProjectDetail = () => {
                   <span className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
                     T
                   </span>
-                  <h3 className="text-lg font-semibold text-foreground">{t("projectDetail.task")}</h3>
+                  <h3 className="text-lg font-semibold text-foreground">Zadanie</h3>
                 </div>
-                <p className="text-muted-foreground">{star.task}</p>
+                <p className="text-muted-foreground">{project.star.task}</p>
               </div>
               
               <div className="bg-card border border-border rounded-2xl p-6">
@@ -155,9 +143,9 @@ const ProjectDetail = () => {
                   <span className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
                     A
                   </span>
-                  <h3 className="text-lg font-semibold text-foreground">{t("projectDetail.action")}</h3>
+                  <h3 className="text-lg font-semibold text-foreground">Działanie</h3>
                 </div>
-                <p className="text-muted-foreground">{star.action}</p>
+                <p className="text-muted-foreground">{project.star.action}</p>
               </div>
               
               <div className="bg-card border border-border rounded-2xl p-6">
@@ -165,9 +153,9 @@ const ProjectDetail = () => {
                   <span className="w-10 h-10 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold">
                     R
                   </span>
-                  <h3 className="text-lg font-semibold text-foreground">{t("projectDetail.result")}</h3>
+                  <h3 className="text-lg font-semibold text-foreground">Rezultat</h3>
                 </div>
-                <p className="text-muted-foreground">{star.result}</p>
+                <p className="text-muted-foreground">{project.star.result}</p>
               </div>
             </div>
           </motion.div>
@@ -186,11 +174,11 @@ const ProjectDetail = () => {
               <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
                 <Zap className="w-6 h-6 text-accent" />
               </div>
-              <h2 className="text-2xl font-bold text-foreground">{t("projectDetail.approach")}</h2>
+              <h2 className="text-2xl font-bold text-foreground">Podejście</h2>
             </div>
             
             <ul className="space-y-4">
-              {details.approach.map((item, index) => (
+              {project.details.approach.map((item, index) => (
                 <motion.li
                   key={index}
                   initial={{ opacity: 0, x: -20 }}
@@ -221,11 +209,11 @@ const ProjectDetail = () => {
               <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
                 <CheckCircle className="w-6 h-6 text-accent" />
               </div>
-              <h2 className="text-2xl font-bold text-foreground">{t("projectDetail.keyAchievements")}</h2>
+              <h2 className="text-2xl font-bold text-foreground">Kluczowe osiągnięcia</h2>
             </div>
             
             <div className="grid md:grid-cols-2 gap-4">
-              {details.keyAchievements.map((achievement, index) => (
+              {project.details.keyAchievements.map((achievement, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -254,11 +242,11 @@ const ProjectDetail = () => {
               <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
                 <Lightbulb className="w-6 h-6 text-accent" />
               </div>
-              <h2 className="text-2xl font-bold text-foreground">{t("projectDetail.lessonsLearned")}</h2>
+              <h2 className="text-2xl font-bold text-foreground">Wnioski i lekcje</h2>
             </div>
             
             <div className="space-y-4">
-              {details.lessonsLearned.map((lesson, index) => (
+              {project.details.lessonsLearned.map((lesson, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, x: -20 }}
@@ -284,10 +272,10 @@ const ProjectDetail = () => {
             transition={{ duration: 0.6, delay: 0.6 }}
           >
             <h2 className="text-2xl font-bold text-foreground mb-4">
-              {t("projectDetail.interested")}
+              Zainteresowany współpracą?
             </h2>
             <p className="text-muted-foreground mb-8">
-              {t("projectDetail.interestedDesc")}
+              Chętnie opowiem więcej o moich doświadczeniach i projektach.
             </p>
             <div className="flex gap-4 justify-center">
               <Button 
@@ -305,11 +293,11 @@ const ProjectDetail = () => {
                   }, 100);
                 }}
               >
-                {t("projects.contact")}
+                Skontaktuj się
               </Button>
               <Link to="/projekty">
                 <Button size="lg" variant="outline">
-                  {t("projectDetail.viewAll")}
+                  Zobacz wszystkie projekty
                 </Button>
               </Link>
             </div>
@@ -321,7 +309,7 @@ const ProjectDetail = () => {
       <footer className="py-8 px-6 border-t border-border">
         <div className="max-w-5xl mx-auto text-center">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Filip Pira. {t("projects.allRights")}
+            © {new Date().getFullYear()} Filip Pira. Wszystkie prawa zastrzeżone.
           </p>
         </div>
       </footer>

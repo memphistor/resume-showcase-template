@@ -2,50 +2,48 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Award, BookOpen } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
+
+const education = [
+  {
+    icon: BookOpen,
+    year: "2015-2019",
+    title: "Inżynier Budownictwa Lądowego",
+    institution: "Politechnika Łódzka",
+    description: "Wydział Budownictwa, Architektury i Inżynierii Środowiska. Kierunek: Budownictwo.",
+  },
+  {
+    icon: Award,
+    year: "Sierpień 2023",
+    title: "Entry Certificate in Business Analysis (ECBA)",
+    institution: "IIBA - International Institute of Business Analysis",
+    description: "Certyfikat nr 79324317 potwierdzający podstawowe kompetencje w analizie biznesowej.",
+  },
+  {
+    icon: Award,
+    year: "Luty 2023",
+    title: "Professional Scrum Master I (PSM I)",
+    institution: "Scrum.org",
+    description: "Certyfikat potwierdzający fundamentalną wiedzę z zakresu Scrum i umiejętność stosowania terminologii zgodnej ze Scrum Guide.",
+  },
+  {
+    icon: BookOpen,
+    year: "2022-2023",
+    title: "Kurs analizy biznesowej",
+    institution: "Analizait.pl",
+    description: "Kompleksowy kurs z zakresu analizy biznesowej i systemowej.",
+  },
+  {
+    icon: BookOpen,
+    year: "2022",
+    title: "UML i BPMN",
+    institution: "Udemy",
+    description: "Kurs modelowania procesów biznesowych i systemowych z wykorzystaniem UML i BPMN.",
+  },
+];
 
 const EducationSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const { t } = useLanguage();
-
-  const education = [
-    {
-      icon: BookOpen,
-      yearKey: "edu.university.year",
-      titleKey: "edu.university.title",
-      institutionKey: "edu.university.institution",
-      descriptionKey: "edu.university.description",
-    },
-    {
-      icon: Award,
-      yearKey: "edu.ecba.year",
-      titleKey: "edu.ecba.title",
-      institutionKey: "edu.ecba.institution",
-      descriptionKey: "edu.ecba.description",
-    },
-    {
-      icon: Award,
-      yearKey: "edu.psm.year",
-      titleKey: "edu.psm.title",
-      institutionKey: "edu.psm.institution",
-      descriptionKey: "edu.psm.description",
-    },
-    {
-      icon: BookOpen,
-      yearKey: "edu.ba.year",
-      titleKey: "edu.ba.title",
-      institutionKey: "edu.ba.institution",
-      descriptionKey: "edu.ba.description",
-    },
-    {
-      icon: BookOpen,
-      yearKey: "edu.uml.year",
-      titleKey: "edu.uml.title",
-      institutionKey: "edu.uml.institution",
-      descriptionKey: "edu.uml.description",
-    },
-  ];
 
   return (
     <section id="education" className="py-32 px-6 bg-secondary/30">
@@ -56,7 +54,7 @@ const EducationSection = () => {
           transition={{ duration: 0.6 }}
           className="inline-block text-accent text-sm font-medium tracking-wider uppercase mb-4"
         >
-          {t("edu.label")}
+          Edukacja
         </motion.span>
         
         <motion.h2
@@ -65,7 +63,7 @@ const EducationSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold text-foreground mb-16 leading-tight"
         >
-          {t("edu.title")}
+          Certyfikaty i kursy
         </motion.h2>
 
         <div className="space-y-8">
@@ -83,10 +81,10 @@ const EducationSection = () => {
                   <Icon className="w-7 h-7 text-accent" />
                 </div>
                 <div className="flex-1">
-                  <span className="text-sm text-accent font-medium">{t(item.yearKey)}</span>
-                  <h3 className="text-xl font-bold text-foreground mt-1">{t(item.titleKey)}</h3>
-                  <p className="text-muted-foreground font-medium mt-1">{t(item.institutionKey)}</p>
-                  <p className="text-muted-foreground mt-2">{t(item.descriptionKey)}</p>
+                  <span className="text-sm text-accent font-medium">{item.year}</span>
+                  <h3 className="text-xl font-bold text-foreground mt-1">{item.title}</h3>
+                  <p className="text-muted-foreground font-medium mt-1">{item.institution}</p>
+                  <p className="text-muted-foreground mt-2">{item.description}</p>
                 </div>
               </motion.div>
             );

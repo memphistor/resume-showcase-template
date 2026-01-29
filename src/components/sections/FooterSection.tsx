@@ -1,9 +1,6 @@
 import { motion } from "framer-motion";
-import { useLanguage } from "@/contexts/LanguageContext";
 
 const FooterSection = () => {
-  const { t } = useLanguage();
-
   return (
     <footer className="py-12 px-6 border-t border-border">
       <div className="max-w-4xl mx-auto">
@@ -15,10 +12,10 @@ const FooterSection = () => {
           className="flex flex-col md:flex-row items-center justify-between gap-4"
         >
           <p className="text-muted-foreground text-sm">
-            {t("footer.rights")}
+            © 2024 Imię Nazwisko. Wszelkie prawa zastrzeżone.
           </p>
           <p className="text-muted-foreground text-sm">
-            {t("footer.builtWith")}
+            Zbudowane z pasją i kodem ☕
           </p>
         </motion.div>
       </div>

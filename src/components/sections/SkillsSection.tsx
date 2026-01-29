@@ -2,80 +2,78 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Code2, Languages, Users, Brain, Wrench } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
+
+const technicalSkillCategories = [
+  {
+    title: "Analiza i raportowanie",
+    skills: ["Excel (zaawansowany)", "Power Query", "VBA", "Power Automate"],
+  },
+  {
+    title: "Bazy danych",
+    skills: ["SQL (średniozaawansowany)", "MySQL", "PostgreSQL", "ETL"],
+  },
+  {
+    title: "Modelowanie",
+    skills: ["UML (podstawowy)", "BPMN (podstawowy)", "Analiza wymagań"],
+  },
+  {
+    title: "Programowanie",
+    skills: ["Python (podstawowy)", "Replit", "PyCharm", "MS VBA"],
+  },
+];
+
+const toolsAndSoftware = [
+  {
+    title: "Zarządzanie projektami",
+    tools: ["Jira", "Confluence", "Trello"],
+  },
+  {
+    title: "Dokumentacja",
+    tools: ["Document360", "Developerhub", "Canva"],
+  },
+  {
+    title: "Komunikacja",
+    tools: ["Google Chat", "Teams", "Slack", "Discord"],
+  },
+  {
+    title: "Środowisko pracy",
+    tools: ["Windows", "MacOS", "MS Office", "Google Workspace"],
+  },
+];
+
+const otherSkillsCategories = [
+  {
+    title: "Język obcy",
+    icon: Languages,
+    items: [
+      { name: "Angielski", level: "B2/C1" },
+    ],
+  },
+  {
+    title: "Metodyki",
+    icon: Brain,
+    items: [
+      { name: "Agile / Scrum", level: "PSM I" },
+      { name: "Scrumban", level: "" },
+      { name: "Analiza biznesowa", level: "ECBA" },
+    ],
+  },
+  {
+    title: "Umiejętności miękkie",
+    icon: Users,
+    items: [
+      { name: "Komunikacja z interesariuszami", level: "" },
+      { name: "Prowadzenie spotkań", level: "" },
+      { name: "Prezentacje dla zarządu", level: "" },
+      { name: "Szkolenia i mentoring", level: "" },
+      { name: "Zarządzanie zespołem", level: "" },
+    ],
+  },
+];
 
 const SkillsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const { t } = useLanguage();
-
-  const technicalSkillCategories = [
-    {
-      title: t("skills.cat.analysis"),
-      skills: ["Excel (Advanced)", "Power Query", "VBA", "Power Automate"],
-    },
-    {
-      title: t("skills.cat.databases"),
-      skills: ["SQL (Intermediate)", "MySQL", "PostgreSQL", "ETL"],
-    },
-    {
-      title: t("skills.cat.modeling"),
-      skills: ["UML (Basic)", "BPMN (Basic)", "Requirements Analysis"],
-    },
-    {
-      title: t("skills.cat.programming"),
-      skills: ["Python (Basic)", "Replit", "PyCharm", "MS VBA"],
-    },
-  ];
-
-  const toolsAndSoftware = [
-    {
-      title: t("skills.cat.pm"),
-      tools: ["Jira", "Confluence", "Trello"],
-    },
-    {
-      title: t("skills.cat.docs"),
-      tools: ["Document360", "Developerhub", "Canva"],
-    },
-    {
-      title: t("skills.cat.communication"),
-      tools: ["Google Chat", "Teams", "Slack", "Discord"],
-    },
-    {
-      title: t("skills.cat.environment"),
-      tools: ["Windows", "MacOS", "MS Office", "Google Workspace"],
-    },
-  ];
-
-  const otherSkillsCategories = [
-    {
-      title: t("skills.cat.language"),
-      icon: Languages,
-      items: [
-        { name: "English", level: "B2/C1" },
-      ],
-    },
-    {
-      title: t("skills.cat.methodologies"),
-      icon: Brain,
-      items: [
-        { name: "Agile / Scrum", level: "PSM I" },
-        { name: "Scrumban", level: "" },
-        { name: "Business Analysis", level: "ECBA" },
-      ],
-    },
-    {
-      title: t("skills.cat.soft"),
-      icon: Users,
-      items: [
-        { name: t("skills.soft.stakeholders"), level: "" },
-        { name: t("skills.soft.meetings"), level: "" },
-        { name: t("skills.soft.presentations"), level: "" },
-        { name: t("skills.soft.training"), level: "" },
-        { name: t("skills.soft.teamManagement"), level: "" },
-      ],
-    },
-  ];
 
   return (
     <section id="skills" className="py-32 px-6">
@@ -86,7 +84,7 @@ const SkillsSection = () => {
           transition={{ duration: 0.6 }}
           className="inline-block text-accent text-sm font-medium tracking-wider uppercase mb-4"
         >
-          {t("skills.label")}
+          Umiejętności
         </motion.span>
         
         <motion.h2
@@ -95,7 +93,7 @@ const SkillsSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold text-foreground mb-16 leading-tight"
         >
-          {t("skills.title")}
+          Mój arsenał kompetencji
         </motion.h2>
 
         {/* Technical Skills Subsection */}
@@ -109,7 +107,7 @@ const SkillsSection = () => {
             <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
               <Code2 className="w-5 h-5 text-accent" />
             </div>
-            <h3 className="text-2xl font-semibold text-foreground">{t("skills.technical")}</h3>
+            <h3 className="text-2xl font-semibold text-foreground">Techniczne</h3>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -148,7 +146,7 @@ const SkillsSection = () => {
             <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
               <Wrench className="w-5 h-5 text-accent" />
             </div>
-            <h3 className="text-2xl font-semibold text-foreground">{t("skills.tools")}</h3>
+            <h3 className="text-2xl font-semibold text-foreground">Narzędzia i programy</h3>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -186,7 +184,7 @@ const SkillsSection = () => {
             <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
               <Users className="w-5 h-5 text-accent" />
             </div>
-            <h3 className="text-2xl font-semibold text-foreground">{t("skills.other")}</h3>
+            <h3 className="text-2xl font-semibold text-foreground">Inne kompetencje</h3>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">

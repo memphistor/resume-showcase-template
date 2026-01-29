@@ -1,19 +1,10 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { useLanguage } from "@/contexts/LanguageContext";
 
 const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const { t } = useLanguage();
-
-  const stats = [
-    { value: "6+", label: t("about.stat.years") },
-    { value: "200+", label: t("about.stat.trained") },
-    { value: "4", label: t("about.stat.roles") },
-    { value: "2", label: t("about.stat.certs") },
-  ];
 
   return (
     <section id="about" className="py-32 px-6">
@@ -24,7 +15,7 @@ const AboutSection = () => {
           transition={{ duration: 0.6 }}
           className="inline-block text-accent text-sm font-medium tracking-wider uppercase mb-4"
         >
-          {t("about.label")}
+          O mnie
         </motion.span>
         
         <motion.h2
@@ -33,7 +24,7 @@ const AboutSection = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl md:text-5xl font-bold text-foreground mb-8 leading-tight"
         >
-          {t("about.title")}
+          Specjalista IT z pasją do zarządzania projektami i analizy biznesowej
         </motion.h2>
         
         <motion.div
@@ -42,9 +33,20 @@ const AboutSection = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="space-y-6 text-lg text-muted-foreground leading-relaxed"
         >
-          <p>{t("about.p1")}</p>
-          <p>{t("about.p2")}</p>
-          <p>{t("about.p3")}</p>
+          <p>
+            Jestem zaangażowany w kluczowe projekty w organizacjach, w tym projekty dla klientów 
+            strategicznych w obszarze BaaS, programy regulacyjne oraz naprawcze. Współpracuję 
+            z klientami takimi jak Aion, Credex, InPost oraz z zewnętrznymi audytorami, w tym KPMG.
+          </p>
+          <p>
+            Pełnię hybrydowe role zgodnie z zapotrzebowaniem projektu: Project Manager, PM Support, 
+            Business Analyst, Account Manager. Prowadzę spotkania statusowe oraz skutecznie 
+            komunikuję się z zespołem projektowym i interesariuszami.
+          </p>
+          <p>
+            Interesuję się inwestycjami, ekonomią, kryptowalutami, zarządzaniem i analizą danych. 
+            W wolnym czasie śledzę Formułę 1, futbol amerykański, gram w bilard i jeżdżę na rowerze górskim.
+          </p>
         </motion.div>
 
         <motion.div
@@ -53,7 +55,12 @@ const AboutSection = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16"
         >
-          {stats.map((stat, index) => (
+          {[
+            { value: "6+", label: "Lat doświadczenia" },
+            { value: "200+", label: "Przeszkolonych pracowników" },
+            { value: "4", label: "Role w projektach" },
+            { value: "2", label: "Certyfikaty zawodowe" },
+          ].map((stat, index) => (
             <div key={index} className="text-center">
               <div className="text-4xl md:text-5xl font-bold text-accent mb-2">{stat.value}</div>
               <div className="text-sm text-muted-foreground">{stat.label}</div>
