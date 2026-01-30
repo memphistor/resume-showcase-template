@@ -1,4 +1,5 @@
 import Navigation from "@/components/Navigation";
+import ThemeToggle from "@/components/ThemeToggle";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
@@ -12,6 +13,7 @@ const Index = () => {
   return (
     <main className="min-h-screen bg-background">
       <Navigation />
+      <ThemeToggle />
       <HeroSection />
       <AboutSection />
       <ExperienceSection />
