@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Building2, Calendar, CheckCircle, Lightbulb, Target, Zap } from "lucide-react";
@@ -9,11 +9,32 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
+  const navigate = useNavigate();
   const project = id ? getProjectById(id) : undefined;
+  const fromPath = (location.state as { from?: string })?.from || "/#experience";
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
+
+  const handleBack = () => {
+    if (fromPath.startsWith("/#experience")) {
+      navigate("/", { replace: true });
+      setTimeout(() => {
+        const element = document.getElementById('experience');
+        if (element) {
+          const offset = 80;
+          const top = element.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }, 100);
+    } else if (fromPath === "/projekty") {
+      navigate("/projekty", { replace: true });
+    } else {
+      navigate(-1);
+    }
+  };
 
   if (!project) {
     return (
@@ -21,12 +42,10 @@ const ProjectDetail = () => {
         <div className="text-center">
           <h1 className="text-4xl font-bold text-foreground mb-4">Projekt nie znaleziony</h1>
           <p className="text-muted-foreground mb-8">Przepraszamy, nie znaleźliśmy tego projektu.</p>
-          <Link to="/#experience">
-            <Button>
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Wróć do doświadczenia
-            </Button>
-          </Link>
+          <Button onClick={handleBack}>
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Wróć do doświadczenia
+          </Button>
         </div>
       </div>
     );
@@ -37,12 +56,10 @@ const ProjectDetail = () => {
       {/* Header */}
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to="/#experience">
-            <Button variant="ghost" size="sm" className="gap-2">
-              <ArrowLeft className="w-4 h-4" />
-              Powrót
-            </Button>
-          </Link>
+          <Button variant="ghost" size="sm" className="gap-2" onClick={handleBack}>
+            <ArrowLeft className="w-4 h-4" />
+            Powrót
+          </Button>
           <ThemeToggle />
         </div>
       </header>
