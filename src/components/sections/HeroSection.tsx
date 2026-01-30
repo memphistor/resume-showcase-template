@@ -65,70 +65,12 @@ const HeroSection = () => {
         >
           <a 
             href="#experience" 
-            onClick={(e) => {
-              e.preventDefault();
-              const element = document.getElementById('experience');
-              if (element) {
-                const offset = 80;
-                const targetPosition = element.getBoundingClientRect().top + window.scrollY - offset;
-                const startPosition = window.scrollY;
-                const distance = targetPosition - startPosition;
-                const duration = 800;
-                let startTime: number | null = null;
-
-                const easeInOutCubic = (t: number) => {
-                  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-                };
-
-                const animation = (currentTime: number) => {
-                  if (startTime === null) startTime = currentTime;
-                  const timeElapsed = currentTime - startTime;
-                  const progress = Math.min(timeElapsed / duration, 1);
-                  const ease = easeInOutCubic(progress);
-                  window.scrollTo(0, startPosition + distance * ease);
-                  if (timeElapsed < duration) {
-                    requestAnimationFrame(animation);
-                  }
-                };
-
-                requestAnimationFrame(animation);
-              }
-            }}
             className="px-8 py-4 bg-accent text-accent-foreground font-medium rounded-full hover:bg-accent/90 transition-all duration-300 hover:scale-105"
           >
             Zobacz doświadczenie
           </a>
           <a 
             href="#contact" 
-            onClick={(e) => {
-              e.preventDefault();
-              const element = document.getElementById('contact');
-              if (element) {
-                const offset = 80;
-                const targetPosition = element.getBoundingClientRect().top + window.scrollY - offset;
-                const startPosition = window.scrollY;
-                const distance = targetPosition - startPosition;
-                const duration = 800;
-                let startTime: number | null = null;
-
-                const easeInOutCubic = (t: number) => {
-                  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-                };
-
-                const animation = (currentTime: number) => {
-                  if (startTime === null) startTime = currentTime;
-                  const timeElapsed = currentTime - startTime;
-                  const progress = Math.min(timeElapsed / duration, 1);
-                  const ease = easeInOutCubic(progress);
-                  window.scrollTo(0, startPosition + distance * ease);
-                  if (timeElapsed < duration) {
-                    requestAnimationFrame(animation);
-                  }
-                };
-
-                requestAnimationFrame(animation);
-              }
-            }}
             className="px-8 py-4 border border-border text-foreground font-medium rounded-full hover:bg-secondary transition-all duration-300 hover:scale-105"
           >
             Kontakt
