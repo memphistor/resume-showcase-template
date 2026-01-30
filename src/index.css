@@ -101,6 +101,11 @@
     scroll-behavior: smooth;
   }
 
+  /* Offset for fixed navigation */
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', sans-serif;
