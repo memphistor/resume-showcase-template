@@ -142,7 +142,7 @@ const Projects = () => {
               size="lg" 
               className="bg-accent text-accent-foreground hover:bg-accent/90"
               onClick={() => {
-                window.location.href = "/#contact";
+                window.location.href = "/";
                 setTimeout(() => {
                   const element = document.getElementById('contact');
                   if (element) {
@@ -150,7 +150,7 @@ const Projects = () => {
                     const top = element.getBoundingClientRect().top + window.scrollY - offset;
                     window.scrollTo({ top, behavior: 'smooth' });
                   }
-                }, 100);
+                }, 300);
               }}
             >
               Skontaktuj się

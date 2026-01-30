@@ -282,7 +282,7 @@ const ProjectDetail = () => {
                 size="lg" 
                 className="bg-accent text-accent-foreground hover:bg-accent/90"
                 onClick={() => {
-                  window.location.href = "/#contact";
+                  window.location.href = "/";
                   setTimeout(() => {
                     const element = document.getElementById('contact');
                     if (element) {
@@ -290,16 +290,21 @@ const ProjectDetail = () => {
                       const top = element.getBoundingClientRect().top + window.scrollY - offset;
                       window.scrollTo({ top, behavior: 'smooth' });
                     }
-                  }, 100);
+                  }, 300);
                 }}
               >
                 Skontaktuj się
               </Button>
-              <Link to="/projekty">
-                <Button size="lg" variant="outline">
-                  Zobacz wszystkie projekty
-                </Button>
-              </Link>
+              <Button 
+                size="lg" 
+                variant="outline"
+                onClick={() => {
+                  window.location.href = "/projekty";
+                  window.scrollTo({ top: 0, behavior: 'instant' });
+                }}
+              >
+                Zobacz wszystkie projekty
+              </Button>
             </div>
           </motion.div>
         </div>
