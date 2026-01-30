@@ -78,7 +78,7 @@ const Projects = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: companyIndex * 0.1 + projectIndex * 0.1 }}
                   >
-                    <Link to={`/projekty/${project.id}`}>
+                    <Link to={`/projekty/${project.id}`} state={{ from: "/projekty" }}>
                       <div className="group bg-card border border-border rounded-2xl p-6 hover:border-accent/50 transition-all duration-300 h-full flex flex-col">
                         <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
                           <Calendar className="w-4 h-4" />

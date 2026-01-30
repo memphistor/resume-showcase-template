@@ -339,11 +339,11 @@ const ExperienceSection = () => {
                                     ))}
                                   </div>
                                 </div>
-                                <Link to={`/projekty/${project.id}`}>
+                                <Link to={`/projekty/${project.id}`} state={{ from: `/#experience-${companyIndex}` }}>
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    className="self-start flex items-center gap-2 hover:border-accent hover:text-accent transition-colors"
+                                    className="self-start flex items-center gap-2 hover:border-accent hover:bg-accent hover:text-accent-foreground transition-colors"
                                   >
                                     Case Study
                                     <ExternalLink className="w-3 h-3" />
@@ -369,7 +369,12 @@ const ExperienceSection = () => {
           transition={{ duration: 0.6, delay: 0.6 }}
           className="text-center mt-12"
         >
-          <Link to="/projekty">
+          <Link 
+            to="/projekty" 
+            onClick={() => {
+              setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' }), 0);
+            }}
+          >
             <Button variant="outline" size="lg" className="gap-2">
               Zobacz wszystkie projekty
               <ExternalLink className="w-4 h-4" />
