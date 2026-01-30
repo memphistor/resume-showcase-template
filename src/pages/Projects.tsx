@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Building2, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,8 @@ import { projects } from "@/data/projects";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const Projects = () => {
+  const navigate = useNavigate();
+
   // Group projects by company
   const projectsByCompany = projects.reduce((acc, project) => {
     if (!acc[project.company]) {
@@ -141,17 +143,7 @@ const Projects = () => {
             <Button 
               size="lg" 
               className="bg-accent text-accent-foreground hover:bg-accent/90"
-              onClick={() => {
-                window.location.href = "/";
-                setTimeout(() => {
-                  const element = document.getElementById('contact');
-                  if (element) {
-                    const offset = 80;
-                    const top = element.getBoundingClientRect().top + window.scrollY - offset;
-                    window.scrollTo({ top, behavior: 'smooth' });
-                  }
-                }, 300);
-              }}
+              onClick={() => navigate("/#contact")}
             >
               Skontaktuj się
             </Button>
