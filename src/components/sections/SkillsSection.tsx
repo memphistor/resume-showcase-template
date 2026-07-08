@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Languages, Users, Brain, Wrench } from "lucide-react";
+import { Code2, Languages, Users, Brain, Wrench, Briefcase } from "lucide-react";
 
 const technicalSkillCategories = [
   {
