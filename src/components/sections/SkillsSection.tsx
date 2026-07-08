@@ -211,6 +211,45 @@ const SkillsSection = () => {
           </div>
         </motion.div>
 
+        {/* Management Skills Subsection */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.55 }}
+          className="mb-16"
+        >
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
+              <Briefcase className="w-5 h-5 text-accent" />
+            </div>
+            <h3 className="text-2xl font-semibold text-foreground">Zarządzanie</h3>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {managementSkillCategories.map((category, categoryIndex) => (
+              <motion.div
+                key={categoryIndex}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.6 + categoryIndex * 0.1 }}
+                className="bg-card border border-border rounded-2xl p-6"
+              >
+                <h4 className="text-lg font-semibold text-foreground mb-4">{category.title}</h4>
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill, skillIndex) => (
+                    <span
+                      key={skillIndex}
+                      className="px-3 py-1.5 bg-secondary text-secondary-foreground text-sm rounded-full"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
         {/* Other Skills Subsection */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
