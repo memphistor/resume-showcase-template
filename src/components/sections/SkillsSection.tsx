@@ -41,6 +41,43 @@ const toolsAndSoftware = [
   },
 ];
 
+const managementSkillCategories = [
+  {
+    title: "Metodyki i frameworki",
+    skills: ["Agile", "Scrum", "Kanban", "Scrumban", "Waterfall"],
+  },
+  {
+    title: "Zarządzanie projektem",
+    skills: [
+      "Planowanie i harmonogramowanie",
+      "Zarządzanie zakresem",
+      "Zarządzanie ryzykiem",
+      "Zarządzanie budżetem",
+      "Roadmapy produktowe",
+    ],
+  },
+  {
+    title: "Zarządzanie zespołem",
+    skills: [
+      "Budowanie zespołu",
+      "Delegowanie zadań",
+      "Motywowanie",
+      "Rozwiązywanie konfliktów",
+      "Mentoring",
+    ],
+  },
+  {
+    title: "Interesariusze i komunikacja",
+    skills: [
+      "Zbieranie wymagań",
+      "Zarządzanie oczekiwaniami",
+      "Raportowanie statusu",
+      "Prezentacje dla zarządu",
+      "Negocjacje",
+    ],
+  },
+];
+
 const otherSkillsCategories = [
   {
     title: "Język obcy",
