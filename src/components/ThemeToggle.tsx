@@ -11,7 +11,7 @@ const ThemeToggle = () => {
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.3, delay: 0.5 }}
-      className="fixed top-6 right-6 z-50"
+      className="fixed top-6 right-6 z-50 hidden md:block"
     >
       <Button
         variant="outline"
