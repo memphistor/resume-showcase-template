@@ -24,14 +24,14 @@ export interface ProjectDetail {
 export const projects: ProjectDetail[] = [
   {
     id: "vodeno-baas-clients",
-    name: "Projekty dla klientów strategicznych BaaS",
-    role: "PM Support / Business Analyst",
+    name: "Wdrożenia dla klientów BaaS",
+    role: "Implementation Engineer",
     company: "Vodeno",
-    period: "Październik 2023 – Obecnie",
+    period: "2024 – 2025",
     technologies: ["Google Workspace", "Confluence", "Jira", "Developerhub", "Document360"],
     shortResult: "Zwiększenie zakresu odpowiedzialności do PM Support",
     star: {
-      situation: "Współpraca z klientami strategicznymi (Aion, Credex, InPost) oraz zewnętrznymi audytorami (KPMG) wymagała kompleksowego podejścia do zarządzania projektami w obszarze Banking-as-a-Service.",
+      situation: "Współpraca z klientami chcącymi świadczyć usługi bankowe (Aion, Credex, InPost) oraz zewnętrznymi audytorami (KPMG) wymagała kompleksowego podejścia do wdrożeń w obszarze Banking-as-a-Service.",
       task: "Zapewnienie wsparcia projektowego na najwyższym poziomie, przygotowywanie dokumentacji i raportów dla interesariuszy, skuteczna komunikacja między zespołami.",
       action: "Prowadziłem spotkania statusowe z klientami i zespołami wewnętrznymi. Przygotowywałem prezentacje dla zarządu podczas spotkań komitetu sterującego. Zbierałem wymagania i tworzyłem szczegółowe analizy. Wykorzystywałem narzędzia AI do optymalizacji codziennych zadań i zwiększenia produktywności.",
       result: "Zwiększenie zakresu odpowiedzialności z Account Managera do PM Support. Praca bezpośrednio z Project Management Lead oraz Head of Delivery przy strategicznych projektach w organizacji.",
