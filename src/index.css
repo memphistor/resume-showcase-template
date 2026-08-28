@@ -44,12 +44,13 @@
 
     --sidebar-background: 0 0% 12%;
     --sidebar-foreground: 0 0% 90%;
-    --sidebar-primary: 40 80% 52%;
-    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-primary: 33 92% 34%;
+    --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 0% 18%;
     --sidebar-accent-foreground: 0 0% 90%;
     --sidebar-border: 0 0% 22%;
-    --sidebar-ring: 40 80% 52%;
+    --sidebar-ring: 33 92% 34%;
+
   }
 
   .dark {
