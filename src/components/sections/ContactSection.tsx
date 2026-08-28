@@ -164,13 +164,6 @@ const ContactSection = () => {
               </div>
             </div>
 
-            <div className="mt-8 p-6 bg-card border border-border rounded-2xl">
-              <p className="text-muted-foreground text-sm">
-                💡 <span className="text-foreground font-medium">Pro tip:</span> Preferuję 
-                komunikację mailową dla pierwszego kontaktu. Opisz swój projekt, a wrócę 
-                z konkretnymi propozycjami.
-              </p>
-            </div>
           </motion.div>
         </div>
       </div>
