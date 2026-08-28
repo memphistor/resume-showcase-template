@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Menu, X, Download, Linkedin, Moon, Sun } from "lucide-react";
+import { Menu, X, Download, Linkedin, Moon, Sun, FolderKanban } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "next-themes";
+import { Link } from "react-router-dom";
 
 const navLinks = [
   { href: "#about", label: "O mnie" },
@@ -12,6 +13,8 @@ const navLinks = [
   { href: "#interests", label: "Zainteresowania" },
   { href: "#contact", label: "Kontakt" },
 ];
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/filip-pira";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -35,11 +38,13 @@ const Navigation = () => {
   };
 
   const handleDownloadCV = () => {
-    // Create a link to download CV
     const link = document.createElement("a");
     link.href = "/cv-filip-pira.pdf";
     link.download = "CV-Filip-Pira.pdf";
+    link.rel = "noopener";
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -60,10 +65,11 @@ const Navigation = () => {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="text-xl font-bold text-foreground hover:text-accent transition-colors"
+              className="w-11 h-11 rounded-full border border-accent/40 bg-card/70 shadow-sm flex items-center justify-center text-base font-bold tracking-tight text-foreground hover:text-accent hover:border-accent transition-colors"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
+              aria-label="Strona główna"
             >
               FP
             </motion.a>
@@ -75,7 +81,7 @@ const Navigation = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              {navLinks.map((link, index) => (
+              {navLinks.map((link) => (
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
@@ -84,6 +90,12 @@ const Navigation = () => {
                   {link.label}
                 </button>
               ))}
+              <Link
+                to="/projekty"
+                className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary/50"
+              >
+                Projekty
+              </Link>
             </motion.div>
 
             {/* Desktop Actions */}
@@ -94,7 +106,7 @@ const Navigation = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               <a
-                href="https://linkedin.com/in/filip-pira"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-secondary hover:bg-accent hover:text-accent-foreground flex items-center justify-center transition-all duration-300"
@@ -155,15 +167,30 @@ const Navigation = () => {
               {link.label}
             </motion.button>
           ))}
-          
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ delay: 0.6 }}
+          >
+            <Link
+              to="/projekty"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center gap-2 text-2xl font-medium text-foreground hover:text-accent transition-colors"
+            >
+              <FolderKanban className="w-5 h-5" />
+              Projekty
+            </Link>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ delay: 0.7 }}
             className="flex flex-col items-center gap-4 mt-8"
           >
             <a
-              href="https://linkedin.com/in/filip-pira"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors"

@@ -1,7 +1,7 @@
 import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Building2, Calendar, CheckCircle, Lightbulb, Target, Zap } from "lucide-react";
+import { ArrowLeft, Building2, Calendar, CheckCircle, Home, Lightbulb, Target, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectById } from "@/data/projects";
@@ -55,13 +55,22 @@ const ProjectDetail = () => {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Button variant="ghost" size="sm" className="gap-2" onClick={handleBack}>
-            <ArrowLeft className="w-4 h-4" />
-            Powrót
-          </Button>
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
+            <Button variant="ghost" size="sm" className="gap-2" onClick={handleBack}>
+              <ArrowLeft className="w-4 h-4" />
+              Powrót
+            </Button>
+            <Button variant="outline" size="sm" className="gap-2" asChild>
+              <Link to="/">
+                <Home className="w-4 h-4" />
+                Strona główna
+              </Link>
+            </Button>
+          </div>
           <ThemeToggle />
         </div>
+
       </header>
 
       {/* Hero */}
