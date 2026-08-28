@@ -1,7 +1,7 @@
 import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Building2, Calendar, CheckCircle, Home, Lightbulb, Target, Zap } from "lucide-react";
+import { ArrowLeft, Building2, Calendar, CheckCircle, Lightbulb, Target, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectById } from "@/data/projects";
