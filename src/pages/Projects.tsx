@@ -12,7 +12,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { projects } from "@/data/projects";
-import ThemeToggle from "@/components/ThemeToggle";
 import Navigation from "@/components/Navigation";
 import { Helmet } from "react-helmet-async";
 import ProjectCTA from "@/components/ProjectCTA";
@@ -100,7 +99,6 @@ const Projects = () => {
         <meta property="og:title" content="Projekty i case studies — Filip Pira" />
       </Helmet>
       <Navigation />
-      <ThemeToggle />
 
       {/* Breadcrumb */}
       <div className="pt-20 md:pt-24">

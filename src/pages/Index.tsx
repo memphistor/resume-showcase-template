@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Navigation from "@/components/Navigation";
-import ThemeToggle from "@/components/ThemeToggle";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
@@ -38,7 +37,6 @@ const Index = () => {
         <meta property="og:url" content={`${SITE_URL}/`} />
       </Helmet>
       <Navigation />
-      <ThemeToggle />
 
       <HeroSection />
       <AboutSection />

@@ -167,6 +167,14 @@ const Navigation = () => {
               >
                 <Linkedin className="w-4 h-4" />
               </a>
+              <button
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="relative w-10 h-10 rounded-full bg-secondary hover:bg-accent hover:text-accent-foreground flex items-center justify-center transition-all duration-300"
+                aria-label="Przełącz motyw"
+              >
+                <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              </button>
               <Button
                 onClick={handleDownloadCV}
                 size="sm"

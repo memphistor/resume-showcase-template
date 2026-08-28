@@ -5,7 +5,6 @@ import { ArrowLeft, Building2, Calendar, CheckCircle, Lightbulb, Target, Zap } f
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectById } from "@/data/projects";
-import ThemeToggle from "@/components/ThemeToggle";
 import ProjectCTA from "@/components/ProjectCTA";
 import Navigation from "@/components/Navigation";
 import { Helmet } from "react-helmet-async";
@@ -68,7 +67,6 @@ const ProjectDetail = () => {
         <meta property="og:description" content={project.summary || project.shortResult} />
       </Helmet>
       <Navigation />
-      <ThemeToggle />
 
       {/* Breadcrumb / back */}
       <div className="pt-20 md:pt-24">
