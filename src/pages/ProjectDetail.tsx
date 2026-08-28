@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectById } from "@/data/projects";
 import ThemeToggle from "@/components/ThemeToggle";
+import ProjectCTA from "@/components/ProjectCTA";
+
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
