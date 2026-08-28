@@ -31,6 +31,7 @@ export const projects: ProjectDetail[] = [
     period: "Październik 2023 – 2024",
     technologies: ["Jira", "Confluence", "Google Workspace", "Document360"],
     shortResult: "Usystematyzowanie zbierania wymagań i raportowania",
+    summary: "Uporządkowałem proces zbierania wymagań dla projektów BaaS, tworząc spójną dokumentację w Confluence i usprawniając komunikację między zespołami biznesowymi a developerskimi. Efektem była lepsza widoczność postępów prac i solidna podstawa do awansu na Implementation Engineer.",
     star: {
       situation: "Zespoły projektowe w obszarze BaaS potrzebowały uporządkowanego procesu zbierania wymagań i raportowania postępów prac.",
       task: "Zapewnienie rzetelnych analiz procesów bankowych oraz przejrzystej dokumentacji wymagań dla zespołów i interesariuszy.",
@@ -66,6 +67,7 @@ export const projects: ProjectDetail[] = [
     period: "2024 – 2025",
     technologies: ["Google Workspace", "Confluence", "Jira", "Developerhub", "Document360"],
     shortResult: "Zwiększenie zakresu odpowiedzialności do PM Support",
+    summary: "Koordynowałem wdrożenia rozwiązań Banking-as-a-Service dla klientów takich jak Aion, Credex i InPost, prowadząc spotkania statusowe, przygotowując materiały dla zarządu i współpracując z audytorami KPMG. Wyróżnienie się w tej roli przełożyło się na awans do PM Support i pracę przy strategicznych inicjatywach.",
     star: {
       situation: "Współpraca z klientami chcącymi świadczyć usługi bankowe (Aion, Credex, InPost) oraz zewnętrznymi audytorami (KPMG) wymagała kompleksowego podejścia do wdrożeń w obszarze Banking-as-a-Service.",
       task: "Zapewnienie wsparcia projektowego na najwyższym poziomie, przygotowywanie dokumentacji i raportów dla interesariuszy, skuteczna komunikacja między zespołami.",
@@ -104,6 +106,7 @@ export const projects: ProjectDetail[] = [
     period: "2024",
     technologies: ["Jira", "Confluence", "Google Workspace", "Budżetowanie"],
     shortResult: "Poprowadzenie z sukcesem dwóch projektów w roli PM",
+    summary: "Samodzielnie poprowadziłem dwa krótkoterminowe projekty od inicjacji do zamknięcia, zarządzając zakresem, harmonogramem i budżetem. Oba projekty zakończyły się terminowo i z pozytywnym feedbackiem interesariuszy.",
     star: {
       situation: "Organizacja potrzebowała wsparcia w zarządzaniu krótkoterminowymi projektami pobocznymi, które wymagały dedykowanego lidera projektu.",
       task: "Przejąć pełną odpowiedzialność za prowadzenie projektów od początku do końca, zapewniając terminową realizację w ramach budżetu.",
@@ -139,6 +142,7 @@ export const projects: ProjectDetail[] = [
     period: "Wrzesień 2022 – Lipiec 2023",
     technologies: ["Excel", "VBA", "Power Query", "Power Automate", "SQL", "Python"],
     shortResult: "Skrócenie czasu przygotowywania raportów o 90%",
+    summary: "Zaprojektowałem i wdrożyłem automatyzację raportowania sprzedaży dla Grupy Żywiec wykorzystując VBA, Power Query, Power Automate i SQL. Efektem było 90% skrócenie czasu przygotowywania raportów i eliminacja błędów manualnych.",
     star: {
       situation: "Proces przygotowywania raportów sprzedażowych dla Grupy Żywiec był czasochłonny i nieefektywny. Manualne przetwarzanie danych zajmowało znaczną część czasu pracy.",
       task: "Zoptymalizować i zautomatyzować proces raportowania, zmniejszając czas potrzebny na przygotowanie danych i eliminując błędy wynikające z ręcznego przetwarzania.",
@@ -179,6 +183,7 @@ export const projects: ProjectDetail[] = [
     period: "Wrzesień 2022 – Lipiec 2023",
     technologies: ["Excel", "Power Query", "Power Automate", "SQL"],
     shortResult: "Automatyzacja raportowania sprzedaży i wsparcie zespołu handlowego",
+    summary: "Zautomatyzowałem cykliczne raportowanie sprzedaży dla Grupy Unilever oraz zapewniłem wsparcie techniczne zespołu handlowego. Dzięki usprawnionym procesom ETL i Power Query raporty były terminowe i spójne.",
     star: {
       situation: "Obsługa raportowania sprzedaży dla Grupy Unilever wymagała regularnego przygotowywania zestawień dla zespołów handlowych oraz raportów ad hoc na życzenie klienta.",
       task: "Zapewnienie terminowych i bezbłędnych raportów sprzedażowych oraz wsparcie techniczne przedstawicieli handlowych obsługujących klienta.",
@@ -214,6 +219,7 @@ export const projects: ProjectDetail[] = [
     period: "Maj 2021 – Wrzesień 2022",
     technologies: ["Analiza techniczna", "TradingView", "De-Fi", "Blockchain", "Zarządzanie ryzykiem"],
     shortResult: "Rozwój zdolności analitycznych i zarządzania ryzykiem",
+    summary: "Przez ponad rok aktywnie inwestowałem na rynkach finansowych, w tym kryptowalutowych, rozwijając umiejętności analityczne, zarządzania ryzykiem i podejmowania decyzji pod presją. Doświadczenie to wzmocniło moją odporność emocjonalną i dyscyplinę.",
     star: {
       situation: "Potrzeba rozwoju umiejętności analitycznych i decyzyjnych w środowisku o wysokim ryzyku finansowym. Dynamiczny rynek kryptowalut wymagał ciągłego uczenia się i adaptacji.",
       task: "Zbudować systematyczne podejście do tradingu i zarządzania kapitałem, rozwijając kompetencje analityczne i emocjonalne.",
@@ -254,6 +260,7 @@ export const projects: ProjectDetail[] = [
     period: "2020 – 2021",
     technologies: ["Systemy szkoleniowe", "Dokumentacja", "Audyt", "E-learning"],
     shortResult: "Transformacja szkoleń na model 100% zdalny",
+    summary: "W czasie pandemii przeprowadziłem transformację procesów szkoleniowych z modelu stacjonarnego na w pełni zdalny. Opracowałem nowe procedury, dostosowałem materiały do e-learningu i wdrożyłem zdalną certyfikację bez utraty jakości onboardingu.",
     star: {
       situation: "Pandemia COVID-19 wymagała natychmiastowej transformacji procesów szkoleniowych z modelu stacjonarnego na zdalny. Firma musiała utrzymać jakość onboardingu mimo ograniczeń.",
       task: "Zreorganizować podejście szkoleniowe z modelu stacjonarnego na w pełni zdalny, zachowując lub podnosząc standardy jakości.",
@@ -293,6 +300,7 @@ export const projects: ProjectDetail[] = [
     period: "2019 – 2020",
     technologies: ["Dokumentacja", "Szkolenia", "Certyfikacja", "Audyt", "Team Management"],
     shortResult: "Rozbudowa zespołu z 20 do 200 pracowników",
+    summary: "Wsparłem skalowanie polskiego zespołu operacyjnego startupu insurtech z 20 do 200 pracowników, budując kompleksowy proces szkoleniowy i certyfikacyjny. Przeprowadziłem około 100 szkoleń wdrożeniowych i zapewniłem spójność jakościową.",
     star: {
       situation: "Dynamiczny rozwój startupu z Doliny Krzemowej wymagał szybkiego skalowania zespołu operacyjnego w Polsce. Firma rosła wykładniczo, potrzebując efektywnego procesu onboardingu.",
       task: "Zbudować kompleksowy proces szkoleniowy i certyfikacyjny zdolny do obsługi szybko rosnącej liczby nowych pracowników.",
@@ -332,6 +340,7 @@ export const projects: ProjectDetail[] = [
     period: "2018",
     technologies: ["Dokumentacja", "Systemy ubezpieczeniowe USA", "Szkolenia", "Analiza biznesowa"],
     shortResult: "Przeszkolenie pierwszych 20 pracowników",
+    summary: "Jako pierwszy analityk w Polsce przygotowałem i wdrożyłem program szkoleniowy dla pierwszych 20 pracowników, budując od podstaw proces onboardingu w nowym oddziale startupu z Doliny Krzemowej.",
     star: {
       situation: "Startup technologiczny z Doliny Krzemowej (insurtech) otwierał oddział w Polsce. Potrzebował zbudować zespół od podstaw i przeszkolić pracowników w specyfice amerykańskiego rynku ubezpieczeń.",
       task: "Przygotować i przeprowadzić program szkoleniowy dla pierwszych pracowników polskiego oddziału, pełniąc jednocześnie wiele ról operacyjnych.",
