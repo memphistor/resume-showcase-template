@@ -65,12 +65,20 @@ const HeroSection = () => {
         >
           <a 
             href="#experience" 
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("experience")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
             className="px-8 py-4 bg-accent text-accent-foreground font-medium rounded-full hover:bg-accent/90 transition-all duration-300 hover:scale-105"
           >
             Zobacz doświadczenie
           </a>
           <a 
             href="#contact" 
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
             className="px-8 py-4 border border-border text-foreground font-medium rounded-full hover:bg-secondary transition-all duration-300 hover:scale-105"
           >
             Kontakt
@@ -82,15 +90,19 @@ const HeroSection = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2"
+        className="absolute bottom-12 inset-x-0 flex justify-center"
       >
-        <motion.div
+        <motion.button
+          type="button"
+          onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          aria-label="Przewiń w dół"
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
           <ArrowDown className="w-6 h-6 text-muted-foreground" />
-        </motion.div>
+        </motion.button>
       </motion.div>
+
     </section>
   );
 };
