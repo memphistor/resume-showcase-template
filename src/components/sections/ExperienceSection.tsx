@@ -232,10 +232,10 @@ const companies: Company[] = [
         ],
       },
       {
-        title: "Business/System Analyst",
-        period: "2018",
+        title: "Junior Analyst",
+        period: "2018 – 2019",
         responsibilities: [
-          "Dołączenie do startupu z Doliny Krzemowej",
+          "Dołączenie do startupu z Doliny Krzemowej jako pierwszy analityk w Polsce",
           "Przygotowanie i przeprowadzenie programu szkoleniowego dla pierwszych 20 pracowników",
           "Praca na elastycznym stanowisku łączącym różne role",
           "Budowa i rozwój procesu szkoleniowego i operacyjnego",
@@ -244,7 +244,7 @@ const companies: Company[] = [
           {
             id: "gabi-poland-launch",
             name: "Uruchomienie oddziału Gabi Polska",
-            role: "Analityk biznesowo-systemowy / Team Leader",
+            role: "Junior Analyst",
             technologies: ["Dokumentacja", "Systemy ubezpieczeniowe USA", "Szkolenia"],
             shortResult: "Przeszkolenie pierwszych 20 pracowników",
           },
