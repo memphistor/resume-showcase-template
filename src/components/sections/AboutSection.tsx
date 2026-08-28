@@ -35,8 +35,8 @@ const AboutSection = () => {
         >
           <p>
             Jestem zaangażowany w kluczowe projekty w organizacjach, w tym projekty dla klientów 
-            strategicznych w obszarze BaaS, programy regulacyjne oraz naprawcze. Współpracuję 
-            z klientami takimi jak Aion, Credex, InPost oraz z zewnętrznymi audytorami, w tym KPMG.
+            chcących świadczyć usługi bankowe w modelu BaaS, programy regulacyjne oraz naprawcze. 
+            Współpracuję z klientami takimi jak Aion, Credex, InPost oraz z zewnętrznymi audytorami, w tym KPMG.
           </p>
           <p>
             Pełnię hybrydowe role zgodnie z zapotrzebowaniem projektu: Project Manager, PM Support, 

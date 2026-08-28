@@ -63,33 +63,62 @@ const companies: Company[] = [
     name: "Vodeno",
     period: "Październik 2023 – Obecnie",
     totalTime: formatDuration(new Date(2023, 9, 1)),
-    description: "Firma oferująca rozwiązania Banking-as-a-Service dla klientów strategicznych.",
+    description: "Firma oferująca rozwiązania Banking-as-a-Service dla klientów chcących świadczyć usługi bankowe.",
     positions: [
       {
-        title: "IT PM Support",
-        period: "Październik 2023 – Obecnie",
+        title: "Project Manager",
+        period: "2025 – Obecnie",
         responsibilities: [
-          "Zaangażowanie w kluczowe projekty, w tym dla klientów strategicznych w obszarze BaaS",
-          "Pełnienie hybrydowych ról: PM, PM Support, Business Analyst, Account Manager",
-          "Prowadzenie spotkań statusowych i komunikacja z zespołem i interesariuszami",
+          "Samodzielne prowadzenie projektów od inicjacji do zamknięcia",
+          "Zarządzanie harmonogramem, zakresem, budżetem i ryzykami projektu",
           "Przygotowywanie prezentacji i raportów dla zarządu podczas spotkań komitetu sterującego",
-          "Zbieranie wymagań i tworzenie szczegółowych raportów i analiz",
-          "Praca w metodyce zwinnej Scrumban",
+          "Koordynacja pracy zespołów projektowych i komunikacja z interesariuszami",
         ],
         projects: [
-          {
-            id: "vodeno-baas-clients",
-            name: "Projekty dla klientów strategicznych BaaS",
-            role: "PM Support / Business Analyst",
-            technologies: ["Google Workspace", "Confluence", "Jira", "Developerhub"],
-            shortResult: "Zwiększenie zakresu odpowiedzialności do PM Support",
-          },
           {
             id: "vodeno-pm-projects",
             name: "Krótkoterminowe projekty PM",
             role: "Project Manager",
             technologies: ["Jira", "Confluence", "Google Workspace"],
             shortResult: "Poprowadzenie z sukcesem dwóch projektów w roli PM",
+          },
+        ],
+      },
+      {
+        title: "Implementation Engineer",
+        period: "2024 – 2025",
+        responsibilities: [
+          "Wdrażanie rozwiązań BaaS dla klientów chcących świadczyć usługi bankowe",
+          "Konfiguracja produktów bankowych i wsparcie techniczne przy integracjach",
+          "Współpraca z zespołami developerskimi i klientami podczas wdrożeń",
+          "Dokumentowanie procesów wdrożeniowych w Confluence i Developerhub",
+        ],
+        projects: [
+          {
+            id: "vodeno-baas-clients",
+            name: "Wdrożenia dla klientów BaaS",
+            role: "Implementation Engineer",
+            technologies: ["Google Workspace", "Confluence", "Jira", "Developerhub"],
+            shortResult: "Udana implementacja rozwiązań bankowych u klientów",
+          },
+        ],
+      },
+      {
+        title: "Analityk IT",
+        period: "Październik 2023 – 2024",
+        responsibilities: [
+          "Zbieranie wymagań i tworzenie szczegółowych raportów i analiz",
+          "Wsparcie zespołów projektowych w analizie procesów bankowych",
+          "Prowadzenie spotkań statusowych i komunikacja z zespołem i interesariuszami",
+          "Praca w metodyce zwinnej Scrumban",
+        ],
+        projects: [
+          {
+            id: "vodeno-it-analysis",
+            name: "Analiza procesów i wymagań bankowych",
+            role: "Analityk IT",
+            technologies: ["Jira", "Confluence", "Google Workspace"],
+            shortResult: "Usystematyzowanie zbierania wymagań i raportowania",
           },
         ],
       },
@@ -113,11 +142,18 @@ const companies: Company[] = [
         ],
         projects: [
           {
-            id: "targetpro-reporting",
-            name: "Optymalizacja raportowania sprzedażowego",
+            id: "targetpro-zywiec",
+            name: "Grupa Żywiec",
             role: "Sales Analyst",
-            technologies: ["Excel", "VBA", "Power Query", "Power Automate", "SQL"],
+            technologies: ["Excel", "VBA", "Power Query", "SQL"],
             shortResult: "Skrócenie czasu przygotowywania raportów o 90%",
+          },
+          {
+            id: "targetpro-unilever",
+            name: "Grupa Unilever",
+            role: "Sales Analyst",
+            technologies: ["Excel", "Power Query", "Power Automate", "SQL"],
+            shortResult: "Automatyzacja raportowania sprzedaży i wsparcie zespołu handlowego",
           },
         ],
       },
@@ -158,25 +194,26 @@ const companies: Company[] = [
     description: "Startup technologiczny z Doliny Krzemowej - insurtech.",
     positions: [
       {
-        title: "Quality Assurance Analyst / Team Leader",
+        title: "Senior Quality Assurance Analyst / Team Leader",
         period: "2020 – 2021",
         responsibilities: [
           "Praca nad rozwojem wewnętrznego systemu szkoleniowego i audytowego",
           "Reorganizacja podejścia szkoleniowego na 100% zdalnie",
           "Audyt jakości pracy zespołów operacyjnych",
+          "Zarządzanie zespołem i nadzór nad jakością procesów",
         ],
         projects: [
           {
             id: "gabi-remote-training",
             name: "Reorganizacja systemu szkoleniowego",
-            role: "Quality Assurance Analyst",
+            role: "Senior Quality Assurance Analyst / Team Leader",
             technologies: ["Systemy szkoleniowe", "Dokumentacja", "Audyt"],
             shortResult: "Transformacja szkoleń na model 100% zdalny",
           },
         ],
       },
       {
-        title: "QA Analyst / Trainer",
+        title: "Quality Assurance Analyst / Trainer",
         period: "2019 – 2020",
         responsibilities: [
           "Udział w rozwijaniu polskiego zespołu z 20 do 200 pracowników",
@@ -195,10 +232,10 @@ const companies: Company[] = [
         ],
       },
       {
-        title: "Business/System Analyst",
-        period: "2018",
+        title: "Junior Analyst",
+        period: "2018 – 2019",
         responsibilities: [
-          "Dołączenie do startupu z Doliny Krzemowej",
+          "Dołączenie do startupu z Doliny Krzemowej jako pierwszy analityk w Polsce",
           "Przygotowanie i przeprowadzenie programu szkoleniowego dla pierwszych 20 pracowników",
           "Praca na elastycznym stanowisku łączącym różne role",
           "Budowa i rozwój procesu szkoleniowego i operacyjnego",
@@ -207,7 +244,7 @@ const companies: Company[] = [
           {
             id: "gabi-poland-launch",
             name: "Uruchomienie oddziału Gabi Polska",
-            role: "Analityk biznesowo-systemowy / Team Leader",
+            role: "Junior Analyst",
             technologies: ["Dokumentacja", "Systemy ubezpieczeniowe USA", "Szkolenia"],
             shortResult: "Przeszkolenie pierwszych 20 pracowników",
           },
