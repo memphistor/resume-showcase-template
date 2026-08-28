@@ -49,7 +49,7 @@ const Projects = () => {
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl">
               Szczegółowe opisy projektów, w których brałem udział. Każdy projekt zawiera 
-              metodę STAR, podejście i kluczowe wnioski.
+              opis sytuacji i przebiegu, podejście oraz kluczowe wnioski.
             </p>
           </motion.div>
         </div>
@@ -95,8 +95,12 @@ const Projects = () => {
                           {project.role}
                         </p>
                         
-                        <p className="text-muted-foreground text-sm mb-4 flex-grow">
+                        <p className="text-sm text-foreground font-medium mb-2">
                           → {project.shortResult}
+                        </p>
+                        
+                        <p className="text-muted-foreground text-sm mb-4 flex-grow">
+                          {project.summary}
                         </p>
                         
                         <div className="flex flex-wrap gap-1.5 mb-4">
@@ -135,10 +139,10 @@ const Projects = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
           >
             <h2 className="text-2xl font-bold text-foreground mb-4">
-              Chcesz dowiedzieć się więcej?
+              Zainteresowany moją kandydaturą?
             </h2>
             <p className="text-muted-foreground mb-8">
-              Skontaktuj się ze mną, aby omówić możliwości współpracy.
+              Jeśli jesteś zainteresowany współpracą lub moją kandydaturą w procesie rekrutacji, zapraszam do kontaktu.
             </p>
             <Button 
               size="lg" 

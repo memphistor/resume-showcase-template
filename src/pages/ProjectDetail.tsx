@@ -133,7 +133,7 @@ const ProjectDetail = () => {
         </div>
       </section>
 
-      {/* STAR Method */}
+      {/* Project Description */}
       <section className="py-16 px-6 bg-secondary/30">
         <div className="max-w-5xl mx-auto">
           <motion.div
@@ -141,7 +141,7 @@ const ProjectDetail = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h2 className="text-2xl font-bold text-foreground mb-8">Metoda STAR</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-8">Opis sytuacji i przebiegu projektu</h2>
             
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-card border border-border rounded-2xl p-6">
@@ -298,10 +298,10 @@ const ProjectDetail = () => {
             transition={{ duration: 0.6, delay: 0.6 }}
           >
             <h2 className="text-2xl font-bold text-foreground mb-4">
-              Zainteresowany współpracą?
+              Zainteresowany moją kandydaturą?
             </h2>
             <p className="text-muted-foreground mb-8">
-              Chętnie opowiem więcej o moich doświadczeniach i projektach.
+              Jeśli jesteś zainteresowany współpracą lub moją kandydaturą w procesie rekrutacji, zapraszam do kontaktu.
             </p>
             <div className="flex gap-4 justify-center">
               <Button 
