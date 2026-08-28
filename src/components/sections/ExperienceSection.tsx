@@ -142,11 +142,18 @@ const companies: Company[] = [
         ],
         projects: [
           {
-            id: "targetpro-reporting",
-            name: "Optymalizacja raportowania sprzedażowego",
+            id: "targetpro-zywiec",
+            name: "Grupa Żywiec",
             role: "Sales Analyst",
-            technologies: ["Excel", "VBA", "Power Query", "Power Automate", "SQL"],
+            technologies: ["Excel", "VBA", "Power Query", "SQL"],
             shortResult: "Skrócenie czasu przygotowywania raportów o 90%",
+          },
+          {
+            id: "targetpro-unilever",
+            name: "Grupa Unilever",
+            role: "Sales Analyst",
+            technologies: ["Excel", "Power Query", "Power Automate", "SQL"],
+            shortResult: "Automatyzacja raportowania sprzedaży i wsparcie zespołu handlowego",
           },
         ],
       },
@@ -187,18 +194,19 @@ const companies: Company[] = [
     description: "Startup technologiczny z Doliny Krzemowej - insurtech.",
     positions: [
       {
-        title: "Quality Assurance Analyst / Team Leader",
+        title: "Senior Quality Assurance Analyst / Team Leader",
         period: "2020 – 2021",
         responsibilities: [
           "Praca nad rozwojem wewnętrznego systemu szkoleniowego i audytowego",
           "Reorganizacja podejścia szkoleniowego na 100% zdalnie",
           "Audyt jakości pracy zespołów operacyjnych",
+          "Zarządzanie zespołem i nadzór nad jakością procesów",
         ],
         projects: [
           {
             id: "gabi-remote-training",
             name: "Reorganizacja systemu szkoleniowego",
-            role: "Quality Assurance Analyst",
+            role: "Senior Quality Assurance Analyst / Team Leader",
             technologies: ["Systemy szkoleniowe", "Dokumentacja", "Audyt"],
             shortResult: "Transformacja szkoleń na model 100% zdalny",
           },
