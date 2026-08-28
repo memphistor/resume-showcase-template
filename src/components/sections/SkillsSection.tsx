@@ -44,7 +44,7 @@ const toolsAndSoftware = [
 const managementSkillCategories = [
   {
     title: "Metodyki i frameworki",
-    skills: ["Agile", "Scrum", "Kanban", "Scrumban", "Waterfall"],
+    skills: ["Analiza biznesowa", "Agile", "Scrum", "Scrumban", "Kanban", "Waterfall"],
   },
   {
     title: "Zarządzanie projektem",
@@ -80,9 +80,10 @@ const managementSkillCategories = [
 
 const otherSkillsCategories = [
   {
-    title: "Język obcy",
+    title: "Języki",
     icon: Languages,
     items: [
+      { name: "Polski (ojczysty)", level: "" },
       { name: "Angielski", level: "B2/C1" },
     ],
   },
@@ -90,9 +91,10 @@ const otherSkillsCategories = [
     title: "Metodyki",
     icon: Brain,
     items: [
-      { name: "Agile / Scrum", level: "PSM I" },
-      { name: "Scrumban", level: "" },
       { name: "Analiza biznesowa", level: "ECBA" },
+      { name: "Agile", level: "" },
+      { name: "Scrum", level: "PSM I" },
+      { name: "Scrumban", level: "" },
     ],
   },
   {

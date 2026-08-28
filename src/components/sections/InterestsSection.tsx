@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { 
   TrendingUp, 
   Bitcoin, 
-  BarChart3, 
+  Gamepad2, 
   Car, 
   Trophy, 
   Bike,
@@ -23,14 +23,14 @@ const interests = [
     description: "Śledzenie trendów blockchain, DeFi i analiza on-chain",
   },
   {
-    icon: BarChart3,
-    title: "Ekonomia i dane",
-    description: "Analiza makroekonomiczna i wizualizacja danych",
-  },
-  {
     icon: Car,
     title: "Formuła 1",
     description: "Pasjonat motorsportu, strategii wyścigowych i technologii",
+  },
+  {
+    icon: Gamepad2,
+    title: "Sim racing",
+    description: "Wirtualne wyścigi, praca nad techniką jazdy i setupem auta",
   },
   {
     icon: Trophy,
