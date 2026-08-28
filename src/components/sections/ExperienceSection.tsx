@@ -12,6 +12,7 @@ interface Project {
   role: string;
   technologies: string[];
   shortResult: string;
+  summary: string;
 }
 
 interface Position {
@@ -389,8 +390,11 @@ const ExperienceSection = () => {
                                   <p className="text-sm text-muted-foreground mt-1">
                                     {project.role}
                                   </p>
-                                  <p className="text-sm text-accent mt-2">
+                                  <p className="text-sm text-foreground font-medium mt-2">
                                     → {project.shortResult}
+                                  </p>
+                                  <p className="text-sm text-muted-foreground mt-2">
+                                    {project.summary}
                                   </p>
                                   <div className="flex flex-wrap gap-1.5 mt-3">
                                     {project.technologies.map((tech, techIndex) => (
