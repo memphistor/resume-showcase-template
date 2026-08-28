@@ -7,6 +7,10 @@ import { Button } from "@/components/ui/button";
 import { getProjectById } from "@/data/projects";
 import ThemeToggle from "@/components/ThemeToggle";
 import ProjectCTA from "@/components/ProjectCTA";
+import Navigation from "@/components/Navigation";
+import { Helmet } from "react-helmet-async";
+
+const SITE_URL = "https://resume-showcase-template.lovable.app";
 
 
 const ProjectDetail = () => {
