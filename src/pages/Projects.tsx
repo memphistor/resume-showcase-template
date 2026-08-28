@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/select";
 import { projects } from "@/data/projects";
 import ThemeToggle from "@/components/ThemeToggle";
+import Navigation from "@/components/Navigation";
+import { Helmet } from "react-helmet-async";
 import ProjectCTA from "@/components/ProjectCTA";
 
 const ALL = "all";
