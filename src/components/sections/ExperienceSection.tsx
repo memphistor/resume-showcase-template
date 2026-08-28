@@ -213,7 +213,7 @@ const companies: Company[] = [
         ],
       },
       {
-        title: "QA Analyst / Trainer",
+        title: "Quality Assurance Analyst / Trainer",
         period: "2019 – 2020",
         responsibilities: [
           "Udział w rozwijaniu polskiego zespołu z 20 do 200 pracowników",
