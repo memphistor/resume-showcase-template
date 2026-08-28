@@ -63,33 +63,62 @@ const companies: Company[] = [
     name: "Vodeno",
     period: "Październik 2023 – Obecnie",
     totalTime: formatDuration(new Date(2023, 9, 1)),
-    description: "Firma oferująca rozwiązania Banking-as-a-Service dla klientów strategicznych.",
+    description: "Firma oferująca rozwiązania Banking-as-a-Service dla klientów chcących świadczyć usługi bankowe.",
     positions: [
       {
-        title: "IT PM Support",
-        period: "Październik 2023 – Obecnie",
+        title: "Project Manager",
+        period: "2025 – Obecnie",
         responsibilities: [
-          "Zaangażowanie w kluczowe projekty, w tym dla klientów strategicznych w obszarze BaaS",
-          "Pełnienie hybrydowych ról: PM, PM Support, Business Analyst, Account Manager",
-          "Prowadzenie spotkań statusowych i komunikacja z zespołem i interesariuszami",
+          "Samodzielne prowadzenie projektów od inicjacji do zamknięcia",
+          "Zarządzanie harmonogramem, zakresem, budżetem i ryzykami projektu",
           "Przygotowywanie prezentacji i raportów dla zarządu podczas spotkań komitetu sterującego",
-          "Zbieranie wymagań i tworzenie szczegółowych raportów i analiz",
-          "Praca w metodyce zwinnej Scrumban",
+          "Koordynacja pracy zespołów projektowych i komunikacja z interesariuszami",
         ],
         projects: [
-          {
-            id: "vodeno-baas-clients",
-            name: "Projekty dla klientów strategicznych BaaS",
-            role: "PM Support / Business Analyst",
-            technologies: ["Google Workspace", "Confluence", "Jira", "Developerhub"],
-            shortResult: "Zwiększenie zakresu odpowiedzialności do PM Support",
-          },
           {
             id: "vodeno-pm-projects",
             name: "Krótkoterminowe projekty PM",
             role: "Project Manager",
             technologies: ["Jira", "Confluence", "Google Workspace"],
             shortResult: "Poprowadzenie z sukcesem dwóch projektów w roli PM",
+          },
+        ],
+      },
+      {
+        title: "Implementation Engineer",
+        period: "2024 – 2025",
+        responsibilities: [
+          "Wdrażanie rozwiązań BaaS dla klientów chcących świadczyć usługi bankowe",
+          "Konfiguracja produktów bankowych i wsparcie techniczne przy integracjach",
+          "Współpraca z zespołami developerskimi i klientami podczas wdrożeń",
+          "Dokumentowanie procesów wdrożeniowych w Confluence i Developerhub",
+        ],
+        projects: [
+          {
+            id: "vodeno-baas-clients",
+            name: "Wdrożenia dla klientów BaaS",
+            role: "Implementation Engineer",
+            technologies: ["Google Workspace", "Confluence", "Jira", "Developerhub"],
+            shortResult: "Udana implementacja rozwiązań bankowych u klientów",
+          },
+        ],
+      },
+      {
+        title: "Analityk IT",
+        period: "Październik 2023 – 2024",
+        responsibilities: [
+          "Zbieranie wymagań i tworzenie szczegółowych raportów i analiz",
+          "Wsparcie zespołów projektowych w analizie procesów bankowych",
+          "Prowadzenie spotkań statusowych i komunikacja z zespołem i interesariuszami",
+          "Praca w metodyce zwinnej Scrumban",
+        ],
+        projects: [
+          {
+            id: "vodeno-it-analysis",
+            name: "Analiza procesów i wymagań bankowych",
+            role: "Analityk IT",
+            technologies: ["Jira", "Confluence", "Google Workspace"],
+            shortResult: "Usystematyzowanie zbierania wymagań i raportowania",
           },
         ],
       },
