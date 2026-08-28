@@ -14,7 +14,7 @@ const navLinks = [
   { href: "#contact", label: "Kontakt" },
 ];
 
-const LINKEDIN_URL = "https://www.linkedin.com/in/filip-pira";
+const LINKEDIN_URL = "https://www.linkedin.com/in/filip-pira/";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);

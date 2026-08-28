@@ -64,14 +64,14 @@ const HeroSection = () => {
           className="flex flex-wrap gap-4 justify-center"
         >
           <a 
-            href="#experience" 
+            href="#about" 
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById("experience")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              document.getElementById("about")?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
             className="px-8 py-4 bg-accent text-accent-foreground font-medium rounded-full hover:bg-accent/90 transition-all duration-300 hover:scale-105"
           >
-            Zobacz doświadczenie
+            Poznaj mnie
           </a>
           <a 
             href="#contact" 
@@ -90,7 +90,7 @@ const HeroSection = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-12 inset-x-0 flex justify-center"
+        className="absolute bottom-12 left-0 right-0 flex justify-center"
       >
         <motion.button
           type="button"
@@ -98,6 +98,7 @@ const HeroSection = () => {
           aria-label="Przewiń w dół"
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="mx-auto"
         >
           <ArrowDown className="w-6 h-6 text-muted-foreground" />
         </motion.button>
