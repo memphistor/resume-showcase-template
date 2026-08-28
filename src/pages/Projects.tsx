@@ -87,18 +87,35 @@ const Projects = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link to="/">
-            <Button variant="ghost" size="sm" className="gap-2">
-              <ArrowLeft className="w-4 h-4" />
-              Strona główna
-            </Button>
-          </Link>
-          <ThemeToggle />
-        </div>
-      </header>
+      <Helmet>
+        <title>Projekty i case studies — Filip Pira</title>
+        <meta
+          name="description"
+          content="Case studies projektów IT i analitycznych Filipa Piry — Vodeno, TargetPro, Gabi. Filtruj po firmie, roli i technologii."
+        />
+        <link rel="canonical" href="https://resume-showcase-template.lovable.app/projekty" />
+        <meta property="og:url" content="https://resume-showcase-template.lovable.app/projekty" />
+        <meta property="og:title" content="Projekty i case studies — Filip Pira" />
+      </Helmet>
+      <Navigation />
+      <ThemeToggle />
+
+      {/* Breadcrumb */}
+      <div className="pt-20 md:pt-24">
+        <nav aria-label="Ścieżka nawigacji" className="max-w-6xl mx-auto px-6 py-4">
+          <ol className="flex items-center gap-2 text-sm text-muted-foreground">
+            <li>
+              <Link to="/" className="hover:text-accent transition-colors inline-flex items-center gap-1">
+                <ArrowLeft className="w-3.5 h-3.5" />
+                Strona główna
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li className="text-foreground">Projekty</li>
+          </ol>
+        </nav>
+      </div>
+
 
       {/* Hero */}
       <section className="py-20 px-6">
