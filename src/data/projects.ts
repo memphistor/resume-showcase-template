@@ -23,6 +23,41 @@ export interface ProjectDetail {
 
 export const projects: ProjectDetail[] = [
   {
+    id: "vodeno-it-analysis",
+    name: "Analiza procesów i wymagań bankowych",
+    role: "Analityk IT",
+    company: "Vodeno",
+    period: "Październik 2023 – 2024",
+    technologies: ["Jira", "Confluence", "Google Workspace", "Document360"],
+    shortResult: "Usystematyzowanie zbierania wymagań i raportowania",
+    star: {
+      situation: "Zespoły projektowe w obszarze BaaS potrzebowały uporządkowanego procesu zbierania wymagań i raportowania postępów prac.",
+      task: "Zapewnienie rzetelnych analiz procesów bankowych oraz przejrzystej dokumentacji wymagań dla zespołów i interesariuszy.",
+      action: "Zbierałem wymagania od interesariuszy, tworzyłem szczegółowe raporty i analizy, prowadziłem spotkania statusowe oraz dokumentowałem procesy w Confluence. Pracowałem w metodyce zwinnej Scrumban.",
+      result: "Usystematyzowanie procesu zbierania wymagań i raportowania, co przełożyło się na lepszą komunikację w zespołach projektowych i awans na stanowisko Implementation Engineer.",
+    },
+    details: {
+      challenge: "Procesy bankowe są złożone i mocno regulowane, a wymagania pochodziły od wielu interesariuszy jednocześnie. Wyzwaniem było uporządkowanie tej wiedzy w spójnej dokumentacji.",
+      approach: [
+        "Standaryzacja szablonów dokumentacji wymagań w Confluence",
+        "Regularne spotkania statusowe z jasną agendą i action items",
+        "Ścisła współpraca z zespołami developerskimi i biznesowymi",
+        "Praca w metodyce Scrumban z priorytetyzacją zadań analitycznych",
+      ],
+      keyAchievements: [
+        "Uporządkowanie procesu zbierania wymagań dla projektów BaaS",
+        "Stworzenie szczegółowych raportów i analiz procesów bankowych",
+        "Efektywna komunikacja z zespołem i interesariuszami",
+        "Awans na stanowisko Implementation Engineer",
+      ],
+      lessonsLearned: [
+        "Dobra dokumentacja wymagań oszczędza czas całego zespołu",
+        "Regularna komunikacja z interesariuszami zapobiega nieporozumieniom",
+        "Znajomość procesów bankowych jest fundamentem pracy w fintech",
+      ],
+    },
+  },
+  {
     id: "vodeno-baas-clients",
     name: "Wdrożenia dla klientów BaaS",
     role: "Implementation Engineer",
