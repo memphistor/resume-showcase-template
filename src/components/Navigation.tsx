@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { Menu, X, Download, Linkedin, Moon, Sun, FolderKanban } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "next-themes";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const navLinks = [
   { href: "#about", label: "O mnie" },
@@ -19,22 +19,66 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/filip-pira/";
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
   const { theme, setTheme } = useTheme();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isHome = location.pathname === "/";
+  const isProjects = location.pathname.startsWith("/projekty");
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Scroll spy — highlights the section currently in view (home page only)
+  useEffect(() => {
+    if (!isHome) {
+      setActiveSection("");
+      return;
+    }
+    const ids = navLinks.map((l) => l.href.slice(1));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.25, 0.5, 1] }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [isHome]);
+
   const handleNavClick = (href: string) => {
     setIsOpen(false);
+    if (!isHome) {
+      navigate(`/${href}`);
+      return;
+    }
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  };
+
+  const handleLogoClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsOpen(false);
+    if (!isHome) {
+      navigate("/");
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleDownloadCV = () => {
@@ -51,8 +95,8 @@ const Navigation = () => {
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled 
-            ? "bg-background/95 backdrop-blur-md border-b border-border/50 shadow-sm" 
+          isScrolled || !isHome
+            ? "bg-background/95 backdrop-blur-md border-b border-border/50 shadow-sm"
             : "bg-transparent"
         }`}
       >
@@ -60,11 +104,8 @@ const Navigation = () => {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <motion.a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
+              href="/"
+              onClick={handleLogoClick}
               className="w-11 h-11 rounded-full border border-accent/40 bg-card/70 shadow-sm flex items-center justify-center text-base font-bold tracking-tight text-foreground hover:text-accent hover:border-accent transition-colors"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -81,18 +122,30 @@ const Navigation = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              {navLinks.map((link) => (
-                <button
-                  key={link.href}
-                  onClick={() => handleNavClick(link.href)}
-                  className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary/50"
-                >
-                  {link.label}
-                </button>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href.slice(1);
+                return (
+                  <button
+                    key={link.href}
+                    onClick={() => handleNavClick(link.href)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`px-4 py-2 text-sm transition-colors rounded-lg hover:bg-secondary/50 ${
+                      isActive
+                        ? "text-accent font-medium"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {link.label}
+                  </button>
+                );
+              })}
               <Link
                 to="/projekty"
-                className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary/50"
+                className={`px-4 py-2 text-sm transition-colors rounded-lg hover:bg-secondary/50 ${
+                  isProjects
+                    ? "text-accent font-medium"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
               >
                 Projekty
               </Link>
@@ -162,7 +215,9 @@ const Navigation = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ delay: index * 0.1 }}
-              className="text-2xl font-medium text-foreground hover:text-accent transition-colors"
+              className={`text-2xl font-medium transition-colors hover:text-accent ${
+                activeSection === link.href.slice(1) ? "text-accent" : "text-foreground"
+              }`}
             >
               {link.label}
             </motion.button>
@@ -176,13 +231,15 @@ const Navigation = () => {
             <Link
               to="/projekty"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2 text-2xl font-medium text-foreground hover:text-accent transition-colors"
+              className={`flex items-center gap-2 text-2xl font-medium transition-colors hover:text-accent ${
+                isProjects ? "text-accent" : "text-foreground"
+              }`}
             >
               <FolderKanban className="w-5 h-5" />
               Projekty
             </Link>
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
