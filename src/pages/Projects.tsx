@@ -67,6 +67,16 @@ const Projects = () => {
     });
   }, [company, role, tech, sort]);
 
+  const grouped = useMemo(() => {
+    const map = new Map<string, typeof filtered>();
+    filtered.forEach((p) => {
+      const list = map.get(p.company) ?? [];
+      list.push(p);
+      map.set(p.company, list);
+    });
+    return Array.from(map.entries());
+  }, [filtered]);
+
   const hasFilters = company !== ALL || role !== ALL || tech !== ALL;
 
   const resetFilters = () => {
@@ -220,8 +230,20 @@ const Projects = () => {
               </Button>
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 gap-6">
-              {filtered.map((project, index) => (
+            <div className="space-y-14">
+              {grouped.map(([companyName, items]) => (
+                <div key={companyName}>
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
+                      <Building2 className="w-5 h-5 text-accent" />
+                    </div>
+                    <h2 className="text-2xl font-bold text-foreground">{companyName}</h2>
+                    <span className="text-sm text-muted-foreground">
+                      ({items.length})
+                    </span>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-6">
+              {items.map((project, index) => (
                 <motion.div
                   key={project.id}
                   layout
@@ -277,6 +299,9 @@ const Projects = () => {
                     </div>
                   </Link>
                 </motion.div>
+              ))}
+                  </div>
+                </div>
               ))}
             </div>
           )}

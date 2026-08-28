@@ -9,13 +9,13 @@ const FooterSection = () => {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="flex flex-col md:flex-row items-center justify-between gap-4"
+          className="flex flex-col md:flex-row items-center justify-between gap-3"
         >
           <p className="text-muted-foreground text-sm">
-            © 2024 Imię Nazwisko. Wszelkie prawa zastrzeżone.
+            © {new Date().getFullYear()} Filip Pira. Wszystkie prawa zastrzeżone.
           </p>
           <p className="text-muted-foreground text-sm">
-            Zbudowane z pasją i kodem ☕
+            IT PM Support &middot; Business Analyst
           </p>
         </motion.div>
       </div>

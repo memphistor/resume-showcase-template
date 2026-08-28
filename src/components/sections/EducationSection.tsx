@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Award, BookOpen, GraduationCap } from "lucide-react";
+import { Award, BookOpen, ExternalLink, GraduationCap } from "lucide-react";
 
 const education = [
   {
@@ -20,6 +20,7 @@ const certifications = [
     title: "Entry Certificate in Business Analysis (ECBA)",
     institution: "IIBA - International Institute of Business Analysis",
     description: "Certyfikat nr 79324317 potwierdzający podstawowe kompetencje w analizie biznesowej.",
+    url: "https://www.credly.com/users/filip-pira",
   },
   {
     icon: Award,
@@ -27,6 +28,7 @@ const certifications = [
     title: "Professional Scrum Master I (PSM I)",
     institution: "Scrum.org",
     description: "Certyfikat potwierdzający fundamentalną wiedzę z zakresu Scrum i umiejętność stosowania terminologii zgodnej ze Scrum Guide.",
+    url: "https://www.scrum.org/certificates",
   },
   {
     icon: BookOpen,
@@ -34,6 +36,7 @@ const certifications = [
     title: "Kurs analizy biznesowej",
     institution: "Analizait.pl",
     description: "Kompleksowy kurs z zakresu analizy biznesowej i systemowej.",
+    url: "https://analizait.pl/",
   },
   {
     icon: BookOpen,
@@ -41,6 +44,7 @@ const certifications = [
     title: "UML i BPMN",
     institution: "Udemy",
     description: "Kurs modelowania procesów biznesowych i systemowych z wykorzystaniem UML i BPMN.",
+    url: "https://www.udemy.com/",
   },
 ];
 
@@ -74,8 +78,11 @@ const EducationSection = () => {
           {certifications.map((item, index) => {
             const Icon = item.icon;
             return (
-              <motion.div
+              <motion.a
                 key={index}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 initial={{ opacity: 0, x: -30 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
@@ -86,11 +93,14 @@ const EducationSection = () => {
                 </div>
                 <div className="flex-1">
                   <span className="text-sm text-accent font-medium">{item.year}</span>
-                  <h3 className="text-xl font-bold text-foreground mt-1">{item.title}</h3>
+                  <h3 className="text-xl font-bold text-foreground mt-1 flex items-center gap-2">
+                    {item.title}
+                    <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors" />
+                  </h3>
                   <p className="text-muted-foreground font-medium mt-1">{item.institution}</p>
                   <p className="text-muted-foreground mt-2">{item.description}</p>
                 </div>
-              </motion.div>
+              </motion.a>
             );
           })}
         </div>
