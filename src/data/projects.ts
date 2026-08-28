@@ -131,8 +131,8 @@ export const projects: ProjectDetail[] = [
     },
   },
   {
-    id: "targetpro-reporting",
-    name: "Optymalizacja raportowania sprzedażowego",
+    id: "targetpro-zywiec",
+    name: "Grupa Żywiec",
     role: "Sales Analyst",
     company: "TargetPro",
     period: "Wrzesień 2022 – Lipiec 2023",
