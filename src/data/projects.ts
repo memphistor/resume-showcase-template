@@ -139,7 +139,7 @@ export const projects: ProjectDetail[] = [
     technologies: ["Excel", "VBA", "Power Query", "Power Automate", "SQL", "Python"],
     shortResult: "Skrócenie czasu przygotowywania raportów o 90%",
     star: {
-      situation: "Proces przygotowywania raportów sprzedażowych dla ogólnopolskich menadżerów sprzedaży był czasochłonny i nieefektywny. Manualne przetwarzanie danych zajmowało znaczną część czasu pracy.",
+      situation: "Proces przygotowywania raportów sprzedażowych dla Grupy Żywiec był czasochłonny i nieefektywny. Manualne przetwarzanie danych zajmowało znaczną część czasu pracy.",
       task: "Zoptymalizować i zautomatyzować proces raportowania, zmniejszając czas potrzebny na przygotowanie danych i eliminując błędy wynikające z ręcznego przetwarzania.",
       action: "Stworzyłem automatyzacje w VBA i Power Query do przetwarzania danych. Zintegrowałem Power Automate do automatycznego generowania i dystrybucji raportów. Zoptymalizowałem zapytania SQL i wdrożyłem podstawowe skrypty w Pythonie.",
       result: "Skrócenie czasu przygotowywania raportów o 90%. Eliminacja błędów manualnych. Rozwój zawodowy i zdobycie certyfikatów ECBA i PSM.",
