@@ -1,22 +1,79 @@
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Building2, Calendar } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Building2, Calendar, CheckCircle, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { projects } from "@/data/projects";
 import ThemeToggle from "@/components/ThemeToggle";
+import ProjectCTA from "@/components/ProjectCTA";
+
+const ALL = "all";
+
+type SortOption = "newest" | "oldest" | "company" | "name";
+
+const sortLabels: Record<SortOption, string> = {
+  newest: "Od najnowszych",
+  oldest: "Od najstarszych",
+  company: "Firma (A-Z)",
+  name: "Nazwa (A-Z)",
+};
 
 const Projects = () => {
-  const navigate = useNavigate();
+  const [company, setCompany] = useState<string>(ALL);
+  const [role, setRole] = useState<string>(ALL);
+  const [tech, setTech] = useState<string>(ALL);
+  const [sort, setSort] = useState<SortOption>("newest");
 
-  // Group projects by company
-  const projectsByCompany = projects.reduce((acc, project) => {
-    if (!acc[project.company]) {
-      acc[project.company] = [];
-    }
-    acc[project.company].push(project);
-    return acc;
-  }, {} as Record<string, typeof projects>);
+  const companies = useMemo(
+    () => Array.from(new Set(projects.map((p) => p.company))).sort(),
+    []
+  );
+  const roles = useMemo(
+    () => Array.from(new Set(projects.map((p) => p.role))).sort(),
+    []
+  );
+  const technologies = useMemo(
+    () => Array.from(new Set(projects.flatMap((p) => p.technologies))).sort(),
+    []
+  );
+
+  const filtered = useMemo(() => {
+    const result = projects.filter(
+      (p) =>
+        (company === ALL || p.company === company) &&
+        (role === ALL || p.role === role) &&
+        (tech === ALL || p.technologies.includes(tech))
+    );
+
+    return result.sort((a, b) => {
+      switch (sort) {
+        case "oldest":
+          return a.startDate - b.startDate;
+        case "company":
+          return a.company.localeCompare(b.company, "pl") || b.startDate - a.startDate;
+        case "name":
+          return a.name.localeCompare(b.name, "pl");
+        default:
+          return b.startDate - a.startDate;
+      }
+    });
+  }, [company, role, tech, sort]);
+
+  const hasFilters = company !== ALL || role !== ALL || tech !== ALL;
+
+  const resetFilters = () => {
+    setCompany(ALL);
+    setRole(ALL);
+    setTech(ALL);
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -48,112 +105,185 @@ const Projects = () => {
               Moje projekty
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl">
-              Szczegółowe opisy projektów, w których brałem udział. Każdy projekt zawiera 
-              opis sytuacji i przebiegu, podejście oraz kluczowe wnioski.
+              Szczegółowe opisy projektów, w których brałem udział. Filtruj po firmie,
+              roli lub technologii, aby szybko znaleźć interesujące Cię case study.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Projects by Company */}
+      {/* Filters */}
+      <section className="px-6">
+        <div className="max-w-6xl mx-auto bg-card border border-border rounded-2xl p-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label className="block text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">
+                Firma
+              </label>
+              <Select value={company} onValueChange={setCompany}>
+                <SelectTrigger aria-label="Filtruj po firmie">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL}>Wszystkie firmy</SelectItem>
+                  {companies.map((c) => (
+                    <SelectItem key={c} value={c}>
+                      {c}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">
+                Rola
+              </label>
+              <Select value={role} onValueChange={setRole}>
+                <SelectTrigger aria-label="Filtruj po roli">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL}>Wszystkie role</SelectItem>
+                  {roles.map((r) => (
+                    <SelectItem key={r} value={r}>
+                      {r}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">
+                Technologia / narzędzie
+              </label>
+              <Select value={tech} onValueChange={setTech}>
+                <SelectTrigger aria-label="Filtruj po technologii">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL}>Wszystkie technologie</SelectItem>
+                  {technologies.map((t) => (
+                    <SelectItem key={t} value={t}>
+                      {t}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">
+                Sortowanie
+              </label>
+              <Select value={sort} onValueChange={(v) => setSort(v as SortOption)}>
+                <SelectTrigger aria-label="Sortuj projekty">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {(Object.keys(sortLabels) as SortOption[]).map((key) => (
+                    <SelectItem key={key} value={key}>
+                      {sortLabels[key]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 mt-4 pt-4 border-t border-border">
+            <p className="text-sm text-muted-foreground">
+              Znaleziono <span className="text-foreground font-medium">{filtered.length}</span>{" "}
+              {filtered.length === 1 ? "projekt" : "projektów"}
+            </p>
+            {hasFilters && (
+              <Button variant="ghost" size="sm" className="gap-2" onClick={resetFilters}>
+                <X className="w-4 h-4" />
+                Wyczyść filtry
+              </Button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Projects grid */}
       <section className="py-16 px-6">
-        <div className="max-w-6xl mx-auto space-y-16">
-          {Object.entries(projectsByCompany).map(([company, companyProjects], companyIndex) => (
-            <motion.div
-              key={company}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: companyIndex * 0.1 }}
-            >
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-                  <Building2 className="w-6 h-6 text-accent" />
-                </div>
-                <h2 className="text-2xl font-bold text-foreground">{company}</h2>
-              </div>
-              
-              <div className="grid md:grid-cols-2 gap-6">
-                {companyProjects.map((project, projectIndex) => (
-                  <motion.div
-                    key={project.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: companyIndex * 0.1 + projectIndex * 0.1 }}
-                  >
-                    <Link to={`/projekty/${project.id}`} state={{ from: "/projekty" }}>
-                      <div className="group bg-card border border-border rounded-2xl p-6 hover:border-accent/50 transition-all duration-300 h-full flex flex-col">
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+        <div className="max-w-6xl mx-auto">
+          {filtered.length === 0 ? (
+            <div className="text-center py-16 border border-dashed border-border rounded-2xl">
+              <p className="text-muted-foreground mb-4">
+                Brak projektów spełniających wybrane kryteria.
+              </p>
+              <Button variant="outline" onClick={resetFilters}>
+                Wyczyść filtry
+              </Button>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 gap-6">
+              {filtered.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
+                >
+                  <Link to={`/projekty/${project.id}`} state={{ from: "/projekty" }}>
+                    <div className="group bg-card border border-border rounded-2xl p-6 hover:border-accent/50 transition-all duration-300 h-full flex flex-col">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground mb-3">
+                        <span className="flex items-center gap-2">
+                          <Building2 className="w-4 h-4" />
+                          {project.company}
+                        </span>
+                        <span className="flex items-center gap-2">
                           <Calendar className="w-4 h-4" />
-                          <span>{project.period}</span>
-                        </div>
-                        
-                        <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">
-                          {project.name}
-                        </h3>
-                        
-                        <p className="text-accent font-medium text-sm mb-3">
-                          {project.role}
-                        </p>
-                        
-                        <p className="text-sm text-foreground font-medium mb-2">
-                          → {project.shortResult}
-                        </p>
-                        
-                        <p className="text-muted-foreground text-sm mb-4 flex-grow">
-                          {project.summary}
-                        </p>
-                        
-                        <div className="flex flex-wrap gap-1.5 mb-4">
-                          {project.technologies.slice(0, 4).map((tech, techIndex) => (
-                            <Badge key={techIndex} variant="secondary" className="text-xs">
-                              {tech}
-                            </Badge>
-                          ))}
-                          {project.technologies.length > 4 && (
-                            <Badge variant="secondary" className="text-xs">
-                              +{project.technologies.length - 4}
-                            </Badge>
-                          )}
-                        </div>
-                        
-                        <div className="flex items-center gap-2 text-accent font-medium text-sm group-hover:gap-3 transition-all">
-                          <span>Zobacz szczegóły</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </div>
+                          {project.period}
+                        </span>
                       </div>
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+
+                      <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">
+                        {project.name}
+                      </h3>
+
+                      <div className="flex flex-wrap gap-1.5 mb-3">
+                        <Badge className="bg-accent/15 text-accent hover:bg-accent/20 border-transparent text-xs">
+                          {project.role}
+                        </Badge>
+                        {project.technologies.map((tech) => (
+                          <Badge key={tech} variant="secondary" className="text-xs">
+                            {tech}
+                          </Badge>
+                        ))}
+                      </div>
+
+                      <p className="text-muted-foreground text-sm mb-4 flex-grow">
+                        {project.summary}
+                      </p>
+
+                      <ul className="space-y-2 mb-5">
+                        {project.highlights.slice(0, 3).map((highlight) => (
+                          <li key={highlight} className="flex items-start gap-2 text-sm text-foreground">
+                            <CheckCircle className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="flex items-center gap-2 text-accent font-medium text-sm group-hover:gap-3 transition-all">
+                        <span>Zobacz szczegóły</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 px-6 bg-secondary/30">
-        <div className="max-w-6xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              Zainteresowany moją kandydaturą?
-            </h2>
-            <p className="text-muted-foreground mb-8">
-              Jeśli jesteś zainteresowany współpracą lub moją kandydaturą w procesie rekrutacji, zapraszam do kontaktu.
-            </p>
-            <Button 
-              size="lg" 
-              className="bg-accent text-accent-foreground hover:bg-accent/90"
-              onClick={() => navigate("/#contact")}
-            >
-              Skontaktuj się
-            </Button>
-          </motion.div>
-        </div>
-      </section>
+      <ProjectCTA />
 
       {/* Footer */}
       <footer className="py-8 px-6 border-t border-border">
