@@ -1,12 +1,15 @@
 import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Building2, Calendar, CheckCircle, Home, Lightbulb, Target, Zap } from "lucide-react";
+import { ArrowLeft, Building2, Calendar, CheckCircle, Lightbulb, Target, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectById } from "@/data/projects";
-import ThemeToggle from "@/components/ThemeToggle";
 import ProjectCTA from "@/components/ProjectCTA";
+import Navigation from "@/components/Navigation";
+import { Helmet } from "react-helmet-async";
+
+const SITE_URL = "https://resume-showcase-template.lovable.app";
 
 
 const ProjectDetail = () => {
@@ -55,25 +58,43 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1 sm:gap-2">
-            <Button variant="ghost" size="sm" className="gap-2" onClick={handleBack}>
-              <ArrowLeft className="w-4 h-4" />
-              Powrót
-            </Button>
-            <Button variant="outline" size="sm" className="gap-2" asChild>
-              <Link to="/">
-                <Home className="w-4 h-4" />
-                Strona główna
-              </Link>
-            </Button>
-          </div>
-          <ThemeToggle />
-        </div>
+      <Helmet>
+        <title>{`${project.name} — case study | Filip Pira`}</title>
+        <meta name="description" content={project.summary || project.shortResult} />
+        <link rel="canonical" href={`${SITE_URL}/projekty/${project.id}`} />
+        <meta property="og:url" content={`${SITE_URL}/projekty/${project.id}`} />
+        <meta property="og:title" content={`${project.name} — case study | Filip Pira`} />
+        <meta property="og:description" content={project.summary || project.shortResult} />
+      </Helmet>
+      <Navigation />
 
-      </header>
+      {/* Breadcrumb / back */}
+      <div className="pt-20 md:pt-24">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Ścieżka nawigacji">
+            <ol className="flex items-center gap-2 text-sm text-muted-foreground">
+              <li>
+                <Link to="/" className="hover:text-accent transition-colors">
+                  Strona główna
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link to="/projekty" className="hover:text-accent transition-colors">
+                  Projekty
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li className="text-foreground">{project.name}</li>
+            </ol>
+          </nav>
+          <Button variant="ghost" size="sm" className="gap-2" onClick={handleBack}>
+            <ArrowLeft className="w-4 h-4" />
+            Powrót
+          </Button>
+        </div>
+      </div>
+
 
       {/* Hero */}
       <section className="py-20 px-6 bg-secondary/30">
