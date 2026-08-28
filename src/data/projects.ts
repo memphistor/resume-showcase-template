@@ -6,6 +6,7 @@ export interface ProjectDetail {
   period: string;
   technologies: string[];
   shortResult: string;
+  summary: string;
   heroImage?: string;
   star: {
     situation: string;
