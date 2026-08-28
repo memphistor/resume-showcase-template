@@ -171,6 +171,41 @@ export const projects: ProjectDetail[] = [
     },
   },
   {
+    id: "targetpro-unilever",
+    name: "Grupa Unilever",
+    role: "Sales Analyst",
+    company: "TargetPro",
+    period: "Wrzesień 2022 – Lipiec 2023",
+    technologies: ["Excel", "Power Query", "Power Automate", "SQL"],
+    shortResult: "Automatyzacja raportowania sprzedaży i wsparcie zespołu handlowego",
+    star: {
+      situation: "Obsługa raportowania sprzedaży dla Grupy Unilever wymagała regularnego przygotowywania zestawień dla zespołów handlowych oraz raportów ad hoc na życzenie klienta.",
+      task: "Zapewnienie terminowych i bezbłędnych raportów sprzedażowych oraz wsparcie techniczne przedstawicieli handlowych obsługujących klienta.",
+      action: "Automatyzowałem raporty za pomocą Power Query i Power Automate, administrowałem bazą danych oraz realizowałem zadania ETL. Przygotowywałem raporty ad hoc na podstawie zebranych wymagań.",
+      result: "Zautomatyzowane, terminowe raportowanie sprzedaży dla Grupy Unilever oraz sprawne wsparcie techniczne zespołu handlowego.",
+    },
+    details: {
+      challenge: "Raportowanie dla dużego klienta FMCG wymagało pracy z dużymi wolumenami danych z różnych źródeł oraz szybkiego reagowania na zapytania ad hoc.",
+      approach: [
+        "Automatyzacja cyklicznych raportów w Power Query i Power Automate",
+        "Administracja bazą danych i optymalizacja zapytań SQL",
+        "Realizacja zadań ETL zapewniających spójność danych",
+        "Zbieranie wymagań i szybkie przygotowywanie raportów ad hoc",
+      ],
+      keyAchievements: [
+        "Automatyzacja cyklicznego raportowania sprzedaży",
+        "Terminowa dostawa raportów dla Grupy Unilever",
+        "Sprawne wsparcie techniczne przedstawicieli handlowych",
+        "Spójność danych dzięki usprawnionym procesom ETL",
+      ],
+      lessonsLearned: [
+        "Automatyzacja cyklicznych raportów uwalnia czas na analizę ad hoc",
+        "Bliska współpraca z zespołem handlowym poprawia jakość raportów",
+        "Dobre procesy ETL to fundament wiarygodnych danych",
+      ],
+    },
+  },
+  {
     id: "trading-risk-management",
     name: "Rozwój kompetencji tradingowych",
     role: "Trader / Spekulant",
