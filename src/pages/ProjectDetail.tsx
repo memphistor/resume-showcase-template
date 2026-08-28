@@ -290,41 +290,22 @@ const ProjectDetail = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 px-6 bg-secondary/30">
-        <div className="max-w-5xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
+      <ProjectCTA
+        secondaryAction={
+          <Button
+            size="lg"
+            variant="ghost"
+            className="w-full sm:w-auto"
+            onClick={() => {
+              navigate("/projekty");
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }}
           >
-            <h2 className="text-2xl font-bold text-foreground mb-4">
-              Zainteresowany moją kandydaturą?
-            </h2>
-            <p className="text-muted-foreground mb-8">
-              Jeśli jesteś zainteresowany współpracą lub moją kandydaturą w procesie rekrutacji, zapraszam do kontaktu.
-            </p>
-            <div className="flex gap-4 justify-center">
-              <Button 
-                size="lg" 
-                className="bg-accent text-accent-foreground hover:bg-accent/90"
-                onClick={() => navigate("/#contact")}
-              >
-                Skontaktuj się
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline"
-                onClick={() => {
-                  navigate("/projekty");
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                }}
-              >
-                Zobacz wszystkie projekty
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+            Zobacz wszystkie projekty
+          </Button>
+        }
+      />
+
 
       {/* Footer */}
       <footer className="py-8 px-6 border-t border-border">
