@@ -56,8 +56,8 @@ const AboutSection = () => {
           className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16"
         >
           {[
-            { value: "6+", label: "Lat doświadczenia" },
-            { value: "200+", label: "Przeszkolonych pracowników" },
+            { value: "3+", label: "Lata doświadczenia" },
+            { value: "100+", label: "Przeszkolonych pracowników" },
             { value: "4", label: "Role w projektach" },
             { value: "2", label: "Certyfikaty zawodowe" },
           ].map((stat, index) => (

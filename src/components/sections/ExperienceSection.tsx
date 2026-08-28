@@ -30,11 +30,39 @@ interface Company {
   positions: Position[];
 }
 
+const formatDuration = (startDate: Date): string => {
+  const now = new Date();
+  let years = now.getFullYear() - startDate.getFullYear();
+  let months = now.getMonth() - startDate.getMonth();
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  const formatYears = (n: number): string => {
+    if (n === 0) return "";
+    if (n === 1) return "1 rok";
+    if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return `${n} lata`;
+    return `${n} lat`;
+  };
+
+  const formatMonths = (n: number): string => {
+    if (n === 0) return "";
+    return `${n} mies.`;
+  };
+
+  const yearPart = formatYears(years);
+  const monthPart = formatMonths(months);
+
+  if (yearPart && monthPart) return `${yearPart} ${monthPart}`;
+  return yearPart || monthPart || "0 mies.";
+};
+
 const companies: Company[] = [
   {
     name: "Vodeno",
     period: "Październik 2023 – Obecnie",
-    totalTime: "1 rok 3 mies.",
+    totalTime: formatDuration(new Date(2023, 9, 1)),
     description: "Firma oferująca rozwiązania Banking-as-a-Service dla klientów strategicznych.",
     positions: [
       {
