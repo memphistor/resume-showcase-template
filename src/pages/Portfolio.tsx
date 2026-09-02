@@ -204,8 +204,21 @@ const Portfolio = () => {
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
-                          className="group bg-card border border-border rounded-2xl p-6 hover:border-accent/50 transition-all duration-300 h-full flex flex-col"
+                          className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-accent/50 transition-all duration-300 h-full flex flex-col"
                         >
+                          {item.cover && (
+                            <div className="relative h-44 overflow-hidden">
+                              <img
+                                src={item.cover.src}
+                                alt={item.cover.alt}
+                                loading="lazy"
+                                width={1024}
+                                height={576}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              />
+                            </div>
+                          )}
+                          <div className="p-6 flex flex-col flex-grow">
                           <div className="flex items-start justify-between mb-3">
                             <h3 className="text-xl font-semibold text-foreground group-hover:text-accent transition-colors">
                               {item.title}

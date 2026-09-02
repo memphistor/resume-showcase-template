@@ -127,6 +127,7 @@ const PortfolioSection = () => {
                     </a>
                   )}
                 </div>
+                </div>
               </motion.div>
             );
           })}
