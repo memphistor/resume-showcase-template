@@ -1,3 +1,9 @@
+import coverJira from "@/assets/portfolio/cover-jira.jpg";
+import coverMaterialy from "@/assets/portfolio/cover-materialy.jpg";
+import coverSimracing from "@/assets/portfolio/cover-simracing.jpg";
+import coverDane from "@/assets/portfolio/cover-dane.jpg";
+import coverKursy from "@/assets/portfolio/cover-kursy.jpg";
+
 export type PortfolioCategory = "projekt" | "hobby" | "kurs" | "zasób";
 
 export interface PortfolioLink {
@@ -6,10 +12,16 @@ export interface PortfolioLink {
 }
 
 export interface PortfolioGalleryItem {
-  /** Ścieżka do obrazu (np. /portfolio/jira-board.jpg) */
+  /** Ścieżka do obrazu (np. /portfolio/jira-board.jpg) lub zaimportowany asset */
   src: string;
   alt: string;
   caption?: string;
+}
+
+export interface PortfolioCover {
+  /** Zaimportowany asset lub ścieżka w public/ — np. import cover from "@/assets/portfolio/moja.jpg" */
+  src: string;
+  alt: string;
 }
 
 export interface PortfolioItem {
@@ -17,6 +29,8 @@ export interface PortfolioItem {
   title: string;
   category: PortfolioCategory;
   description: string;
+  /** Miniatura / okładka karty (i nagłówka podstrony) */
+  cover?: PortfolioCover;
   /** Rozszerzony opis na podstronie (akapity) */
   longDescription?: string[];
   /** Kluczowe efekty / wnioski */
