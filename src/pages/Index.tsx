@@ -8,6 +8,7 @@ import ExperienceSection from "@/components/sections/ExperienceSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import EducationSection from "@/components/sections/EducationSection";
 import InterestsSection from "@/components/sections/InterestsSection";
+import PortfolioSection from "@/components/sections/PortfolioSection";
 import ContactSection from "@/components/sections/ContactSection";
 import FooterSection from "@/components/sections/FooterSection";
 
@@ -44,6 +45,7 @@ const Index = () => {
       <SkillsSection />
       <EducationSection />
       <InterestsSection />
+      <PortfolioSection />
       <ContactSection />
       <FooterSection />
     </main>
