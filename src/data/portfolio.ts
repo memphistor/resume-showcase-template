@@ -1,15 +1,35 @@
 export type PortfolioCategory = "projekt" | "hobby" | "kurs" | "zasób";
 
+export interface PortfolioLink {
+  label: string;
+  url: string;
+}
+
+export interface PortfolioGalleryItem {
+  /** Ścieżka do obrazu (np. /portfolio/jira-board.jpg) */
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface PortfolioItem {
   id: string;
   title: string;
   category: PortfolioCategory;
   description: string;
+  /** Rozszerzony opis na podstronie (akapity) */
+  longDescription?: string[];
+  /** Kluczowe efekty / wnioski */
+  highlights?: string[];
   /** Tagi wyświetlane na karcie */
   tags: string[];
-  /** Link zewnętrzny (otwiera się w nowej karcie). Zostaw undefined, jeśli brak. */
+  /** Główny link zewnętrzny (otwiera się w nowej karcie). Zostaw undefined, jeśli brak. */
   link?: string;
   linkLabel?: string;
+  /** Dodatkowe linki zewnętrzne na podstronie */
+  links?: PortfolioLink[];
+  /** Galeria zrzutów ekranu / zdjęć */
+  gallery?: PortfolioGalleryItem[];
   /** Data / okres */
   period?: string;
   status?: "w trakcie" | "ukończone";
@@ -29,9 +49,18 @@ export const portfolioItems: PortfolioItem[] = [
     category: "projekt",
     description:
       "Własny system zarządzania celami i zadaniami w Jira. Stosuję sprinty, backlog i epiki do planowania rozwoju osobistego, hobby oraz projektów pobocznych.",
+    longDescription: [
+      "Prowadzę własną instancję Jira, w której traktuję rozwój osobisty jak portfel projektów. Cele długoterminowe zapisuję jako epiki, a konkretne działania jako zadania w dwutygodniowych sprintach.",
+      "Dzięki temu na bieżąco widzę obciążenie, priorytety i realne tempo realizacji — zamiast listy postanowień mam mierzalny backlog z historią zmian.",
+      "To także moje środowisko testowe: sprawdzam w nim konfiguracje workflow, pola niestandardowe, automatyzacje i raporty, zanim zaproponuję podobne rozwiązania w pracy.",
+    ],
+    highlights: [
+      "Backlog, epiki i sprinty dla celów prywatnych oraz projektów pobocznych",
+      "Automatyzacje i własne workflow testowane przed wdrożeniem w pracy",
+      "Raporty burndown i velocity jako miara realnego tempa realizacji",
+    ],
     tags: ["Jira", "Scrum", "Samorozwój"],
-    link: "https://www.atlassian.com/software/jira",
-    linkLabel: "Zobacz więcej",
+    period: "od 2023",
     status: "w trakcie",
   },
   {
@@ -40,9 +69,16 @@ export const portfolioItems: PortfolioItem[] = [
     category: "zasób",
     description:
       "Uporządkowany zbiór szablonów dokumentacji, notatek z procesów i własnych materiałów szkoleniowych zgromadzonych podczas pracy zawodowej.",
+    longDescription: [
+      "Od lat buduję własną bazę wiedzy: szablony dokumentacji wymagań, checklisty wdrożeniowe, notatki z analiz procesów i materiały szkoleniowe przygotowane dla zespołów.",
+      "Baza jest uporządkowana według obszarów (analiza biznesowa, wdrożenia, QA, zarządzanie projektem), co pozwala szybko sięgnąć po gotowy punkt startowy w nowym projekcie.",
+    ],
+    highlights: [
+      "Szablony dokumentacji wymagań i checklisty wdrożeniowe",
+      "Notatki z mapowania procesów i analiz",
+      "Materiały szkoleniowe przygotowane dla zespołów",
+    ],
     tags: ["Google Drive", "Dokumentacja", "Szablony"],
-    link: "https://drive.google.com",
-    linkLabel: "Otwórz zasoby",
     status: "w trakcie",
   },
   {
@@ -51,6 +87,15 @@ export const portfolioItems: PortfolioItem[] = [
     category: "hobby",
     description:
       "Śledzenie wyników, czasów okrążeń i pracy nad techniką jazdy w symulatorach wyścigowych. Analityczne podejście do doskonalenia setupu i jazdy.",
+    longDescription: [
+      "Sim racing traktuję jak projekt analityczny: zbieram czasy okrążeń, porównuję sektory, analizuję telemetrię i testuję zmiany w setupie samochodu.",
+      "Każda sesja kończy się krótkim podsumowaniem — co poprawiłem, co jeszcze kosztuje mnie czas i jaki jest cel na następny trening.",
+    ],
+    highlights: [
+      "Systematyczna analiza czasów okrążeń i sektorów",
+      "Testy setupów oparte na danych, nie na wrażeniach",
+      "Regularne podsumowania sesji i cele na kolejny trening",
+    ],
     tags: ["Sim racing", "Analiza danych", "Motorsport"],
     status: "w trakcie",
   },
@@ -60,6 +105,15 @@ export const portfolioItems: PortfolioItem[] = [
     category: "projekt",
     description:
       "Własny projekt analityczny — eksploracja publicznych zbiorów danych, budowa dashboardów i wyciąganie wniosków z użyciem narzędzi BI.",
+    longDescription: [
+      "Projekt obejmuje pełny cykl pracy z danymi: pozyskanie publicznego zbioru, czyszczenie i transformację w Power Query, modelowanie oraz wizualizację wyników.",
+      "Celem jest nie tylko wykres, ale konkretna odpowiedź na pytanie biznesowe — z opisem założeń, ograniczeń danych i wniosków.",
+    ],
+    highlights: [
+      "Pełny cykl: pozyskanie, czyszczenie, modelowanie, wizualizacja",
+      "Dashboardy odpowiadające na konkretne pytania biznesowe",
+      "Dokumentacja założeń i ograniczeń danych",
+    ],
     tags: ["Excel", "Power Query", "SQL", "Wizualizacja danych"],
     status: "w trakcie",
   },
@@ -69,9 +123,19 @@ export const portfolioItems: PortfolioItem[] = [
     category: "kurs",
     description:
       "Zestaw ukończonych kursów na platformie Udemy z zakresu analizy danych, narzędzi projektowych i rozwoju kompetencji miękkich.",
+    longDescription: [
+      "Systematycznie uzupełniam kompetencje kursami online — głównie z analizy danych, narzędzi projektowych (Jira, Confluence) oraz komunikacji i pracy z interesariuszami.",
+      "Wiedzę z kursów od razu przenoszę na praktykę: do prywatnej Jiry, projektów analitycznych i codziennej pracy z zespołem.",
+    ],
+    highlights: [
+      "Kursy z analizy danych i narzędzi projektowych",
+      "Rozwój kompetencji miękkich i pracy z interesariuszami",
+      "Natychmiastowe wdrażanie wiedzy w projektach własnych",
+    ],
     tags: ["Udemy", "Samorozwój"],
-    link: "https://www.udemy.com",
-    linkLabel: "Profil Udemy",
     status: "w trakcie",
   },
 ];
+
+export const getPortfolioItemById = (id: string): PortfolioItem | undefined =>
+  portfolioItems.find((item) => item.id === id);
