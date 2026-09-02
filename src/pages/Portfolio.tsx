@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink, FolderKanban, Heart, GraduationCap, FolderOpen, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, FolderKanban, Heart, GraduationCap, FolderOpen, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -232,17 +232,26 @@ const Portfolio = () => {
                             {item.description}
                           </p>
 
-                          {item.link && (
-                            <a
-                              href={item.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                          <div className="flex flex-wrap items-center gap-4">
+                            <Link
+                              to={`/portfolio/${item.id}`}
                               className="inline-flex items-center gap-2 text-accent font-medium text-sm hover:gap-3 transition-all"
                             >
-                              <span>{item.linkLabel ?? "Zobacz więcej"}</span>
-                              <ExternalLink className="w-4 h-4" />
-                            </a>
-                          )}
+                              <span>Szczegóły</span>
+                              <ArrowRight className="w-4 h-4" />
+                            </Link>
+                            {item.link && (
+                              <a
+                                href={item.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 text-muted-foreground font-medium text-sm hover:text-accent transition-colors"
+                              >
+                                <span>{item.linkLabel ?? "Link zewnętrzny"}</span>
+                                <ExternalLink className="w-4 h-4" />
+                              </a>
+                            )}
+                          </div>
                         </motion.div>
                       ))}
                     </div>
