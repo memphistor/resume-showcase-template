@@ -1,3 +1,9 @@
+import coverJira from "@/assets/portfolio/cover-jira.jpg";
+import coverMaterialy from "@/assets/portfolio/cover-materialy.jpg";
+import coverSimracing from "@/assets/portfolio/cover-simracing.jpg";
+import coverDane from "@/assets/portfolio/cover-dane.jpg";
+import coverKursy from "@/assets/portfolio/cover-kursy.jpg";
+
 export type PortfolioCategory = "projekt" | "hobby" | "kurs" | "zasób";
 
 export interface PortfolioLink {
@@ -6,10 +12,16 @@ export interface PortfolioLink {
 }
 
 export interface PortfolioGalleryItem {
-  /** Ścieżka do obrazu (np. /portfolio/jira-board.jpg) */
+  /** Ścieżka do obrazu (np. /portfolio/jira-board.jpg) lub zaimportowany asset */
   src: string;
   alt: string;
   caption?: string;
+}
+
+export interface PortfolioCover {
+  /** Zaimportowany asset lub ścieżka w public/ — np. import cover from "@/assets/portfolio/moja.jpg" */
+  src: string;
+  alt: string;
 }
 
 export interface PortfolioItem {
@@ -17,6 +29,8 @@ export interface PortfolioItem {
   title: string;
   category: PortfolioCategory;
   description: string;
+  /** Miniatura / okładka karty (i nagłówka podstrony) */
+  cover?: PortfolioCover;
   /** Rozszerzony opis na podstronie (akapity) */
   longDescription?: string[];
   /** Kluczowe efekty / wnioski */
@@ -49,6 +63,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "projekt",
     description:
       "Własny system zarządzania celami i zadaniami w Jira. Stosuję sprinty, backlog i epiki do planowania rozwoju osobistego, hobby oraz projektów pobocznych.",
+    cover: { src: coverJira, alt: "Tablica kanban prywatnej Jiry" },
     longDescription: [
       "Prowadzę własną instancję Jira, w której traktuję rozwój osobisty jak portfel projektów. Cele długoterminowe zapisuję jako epiki, a konkretne działania jako zadania w dwutygodniowych sprintach.",
       "Dzięki temu na bieżąco widzę obciążenie, priorytety i realne tempo realizacji — zamiast listy postanowień mam mierzalny backlog z historią zmian.",
@@ -69,6 +84,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "zasób",
     description:
       "Uporządkowany zbiór szablonów dokumentacji, notatek z procesów i własnych materiałów szkoleniowych zgromadzonych podczas pracy zawodowej.",
+    cover: { src: coverMaterialy, alt: "Biblioteka szablonów i materiałów analitycznych" },
     longDescription: [
       "Od lat buduję własną bazę wiedzy: szablony dokumentacji wymagań, checklisty wdrożeniowe, notatki z analiz procesów i materiały szkoleniowe przygotowane dla zespołów.",
       "Baza jest uporządkowana według obszarów (analiza biznesowa, wdrożenia, QA, zarządzanie projektem), co pozwala szybko sięgnąć po gotowy punkt startowy w nowym projekcie.",
@@ -90,6 +106,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "hobby",
     description:
       "Śledzenie wyników, czasów okrążeń i pracy nad techniką jazdy w symulatorach wyścigowych. Analityczne podejście do doskonalenia setupu i jazdy.",
+    cover: { src: coverSimracing, alt: "Kokpit symulatora wyścigowego podczas nocnej jazdy" },
     longDescription: [
       "Sim racing traktuję jak projekt analityczny: zbieram czasy okrążeń, porównuję sektory, analizuję telemetrię i testuję zmiany w setupie samochodu.",
       "Każda sesja kończy się krótkim podsumowaniem — co poprawiłem, co jeszcze kosztuje mnie czas i jaki jest cel na następny trening.",
@@ -111,6 +128,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "projekt",
     description:
       "Własny projekt analityczny — eksploracja publicznych zbiorów danych, budowa dashboardów i wyciąganie wniosków z użyciem narzędzi BI.",
+    cover: { src: coverDane, alt: "Dashboard analityczny z wykresami i wskaźnikami KPI" },
     longDescription: [
       "Projekt obejmuje pełny cykl pracy z danymi: pozyskanie publicznego zbioru, czyszczenie i transformację w Power Query, modelowanie oraz wizualizację wyników.",
       "Celem jest nie tylko wykres, ale konkretna odpowiedź na pytanie biznesowe — z opisem założeń, ograniczeń danych i wniosków.",
@@ -129,6 +147,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "kurs",
     description:
       "Zestaw ukończonych kursów na platformie Udemy z zakresu analizy danych, narzędzi projektowych i rozwoju kompetencji miękkich.",
+    cover: { src: coverKursy, alt: "Laptop z kursem online na biurku" },
     longDescription: [
       "Systematycznie uzupełniam kompetencje kursami online — głównie z analizy danych, narzędzi projektowych (Jira, Confluence) oraz komunikacji i pracy z interesariuszami.",
       "Wiedzę z kursów od razu przenoszę na praktykę: do prywatnej Jiry, projektów analitycznych i codziennej pracy z zespołem.",

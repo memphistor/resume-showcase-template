@@ -56,19 +56,38 @@ const PortfolioSection = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.25 + index * 0.08 }}
-                className="group bg-card border border-border rounded-2xl p-6 hover:border-accent/50 hover:shadow-lg transition-all duration-300 flex flex-col"
+                className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-accent/50 hover:shadow-lg transition-all duration-300 flex flex-col"
               >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors duration-300">
-                    <Icon className="w-6 h-6 text-accent" />
+                {item.cover ? (
+                  <div className="relative h-40 overflow-hidden">
+                    <img
+                      src={item.cover.src}
+                      alt={item.cover.alt}
+                      loading="lazy"
+                      width={1024}
+                      height={576}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    {item.status && (
+                      <Badge variant="secondary" className="text-xs absolute top-3 right-3">
+                        {item.status}
+                      </Badge>
+                    )}
                   </div>
-                  {item.status && (
-                    <Badge variant="secondary" className="text-xs">
-                      {item.status}
-                    </Badge>
-                  )}
-                </div>
+                ) : (
+                  <div className="flex items-start justify-between px-6 pt-6">
+                    <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors duration-300">
+                      <Icon className="w-6 h-6 text-accent" />
+                    </div>
+                    {item.status && (
+                      <Badge variant="secondary" className="text-xs">
+                        {item.status}
+                      </Badge>
+                    )}
+                  </div>
+                )}
 
+                <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   {item.title}
                 </h3>
@@ -107,6 +126,7 @@ const PortfolioSection = () => {
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   )}
+                </div>
                 </div>
               </motion.div>
             );
