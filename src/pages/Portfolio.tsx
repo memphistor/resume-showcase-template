@@ -265,6 +265,7 @@ const Portfolio = () => {
                               </a>
                             )}
                           </div>
+                          </div>
                         </motion.div>
                       ))}
                     </div>
