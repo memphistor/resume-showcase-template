@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Menu, X, Download, Linkedin, Moon, Sun, FolderKanban } from "lucide-react";
+import { Menu, X, Download, Linkedin, Moon, Sun, FolderKanban, LayoutGrid } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "next-themes";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -11,6 +11,7 @@ const navLinks = [
   { href: "#skills", label: "Umiejętności" },
   { href: "#education", label: "Edukacja" },
   { href: "#interests", label: "Zainteresowania" },
+  { href: "#portfolio", label: "Portfolio" },
   { href: "#contact", label: "Kontakt" },
 ];
 
@@ -26,6 +27,7 @@ const Navigation = () => {
 
   const isHome = location.pathname === "/";
   const isProjects = location.pathname.startsWith("/projekty");
+  const isPortfolio = location.pathname.startsWith("/portfolio");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -149,6 +151,16 @@ const Navigation = () => {
               >
                 Projekty
               </Link>
+              <Link
+                to="/portfolio"
+                className={`px-4 py-2 text-sm transition-colors rounded-lg hover:bg-secondary/50 ${
+                  isPortfolio
+                    ? "text-accent font-medium"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Portfolio
+              </Link>
             </motion.div>
 
             {/* Desktop Actions */}
@@ -245,6 +257,23 @@ const Navigation = () => {
             >
               <FolderKanban className="w-5 h-5" />
               Projekty
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ delay: 0.65 }}
+          >
+            <Link
+              to="/portfolio"
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center gap-2 text-2xl font-medium transition-colors hover:text-accent ${
+                isPortfolio ? "text-accent" : "text-foreground"
+              }`}
+            >
+              <LayoutGrid className="w-5 h-5" />
+              Portfolio
             </Link>
           </motion.div>
 
