@@ -79,6 +79,9 @@ export const portfolioItems: PortfolioItem[] = [
       "Materiały szkoleniowe przygotowane dla zespołów",
     ],
     tags: ["Google Drive", "Dokumentacja", "Szablony"],
+    // TODO: podmień na prawdziwy link do folderu na Dysku
+    link: "https://drive.google.com/drive/folders/przykladowy-folder",
+    linkLabel: "Otwórz folder na Dysku (link przykładowy)",
     status: "w trakcie",
   },
   {
@@ -97,6 +100,9 @@ export const portfolioItems: PortfolioItem[] = [
       "Regularne podsumowania sesji i cele na kolejny trening",
     ],
     tags: ["Sim racing", "Analiza danych", "Motorsport"],
+    // TODO: podmień na prawdziwy profil / arkusz z wynikami
+    link: "https://members.iracing.com/membersite/member/CareerStats.do",
+    linkLabel: "Wyniki sim racing (link przykładowy)",
     status: "w trakcie",
   },
   {
@@ -133,6 +139,9 @@ export const portfolioItems: PortfolioItem[] = [
       "Natychmiastowe wdrażanie wiedzy w projektach własnych",
     ],
     tags: ["Udemy", "Samorozwój"],
+    // TODO: podmień na prawdziwy profil Udemy
+    link: "https://www.udemy.com/user/filip-pira/",
+    linkLabel: "Profil Udemy (link przykładowy)",
     status: "w trakcie",
   },
 ];
