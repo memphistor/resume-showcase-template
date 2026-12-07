@@ -9,7 +9,7 @@ import ProjectCTA from "@/components/ProjectCTA";
 import Navigation from "@/components/Navigation";
 import { Helmet } from "react-helmet-async";
 
-const SITE_URL = "https://resume-showcase-template.lovable.app";
+import { SITE_URL } from "@/lib/site";
 
 
 const ProjectDetail = () => {

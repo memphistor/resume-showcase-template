@@ -22,7 +22,7 @@ import {
   PortfolioCategory,
 } from "@/data/portfolio";
 
-const SITE_URL = "https://resume-showcase-template.lovable.app";
+import { SITE_URL } from "@/lib/site";
 
 const categoryIcons: Record<PortfolioCategory, typeof FolderKanban> = {
   projekt: FolderKanban,
