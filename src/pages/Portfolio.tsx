@@ -15,6 +15,7 @@ import { portfolioItems, categoryLabels, PortfolioCategory } from "@/data/portfo
 import Navigation from "@/components/Navigation";
 import { Helmet } from "react-helmet-async";
 import ProjectCTA from "@/components/ProjectCTA";
+import { SITE_URL } from "@/lib/site";
 
 const ALL = "all";
 
@@ -69,8 +70,8 @@ const Portfolio = () => {
           name="description"
           content="Indywidualne projekty, zasoby i hobby Filipa Piry — własna Jira, analiza danych, sim racing i ukończone kursy."
         />
-        <link rel="canonical" href="https://resume-showcase-template.lovable.app/portfolio" />
-        <meta property="og:url" content="https://resume-showcase-template.lovable.app/portfolio" />
+        <link rel="canonical" href={`${SITE_URL}/portfolio`} />
+        <meta property="og:url" content={`${SITE_URL}/portfolio`} />
         <meta property="og:title" content="Portfolio indywidualne — Filip Pira" />
       </Helmet>
       <Navigation />

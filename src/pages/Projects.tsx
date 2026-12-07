@@ -15,6 +15,7 @@ import { projects } from "@/data/projects";
 import Navigation from "@/components/Navigation";
 import { Helmet } from "react-helmet-async";
 import ProjectCTA from "@/components/ProjectCTA";
+import { SITE_URL } from "@/lib/site";
 
 const ALL = "all";
 
@@ -94,8 +95,8 @@ const Projects = () => {
           name="description"
           content="Case studies projektów IT i analitycznych Filipa Piry — Vodeno, TargetPro, Gabi. Filtruj po firmie, roli i technologii."
         />
-        <link rel="canonical" href="https://resume-showcase-template.lovable.app/projekty" />
-        <meta property="og:url" content="https://resume-showcase-template.lovable.app/projekty" />
+        <link rel="canonical" href={`${SITE_URL}/projekty`} />
+        <meta property="og:url" content={`${SITE_URL}/projekty`} />
         <meta property="og:title" content="Projekty i case studies — Filip Pira" />
       </Helmet>
       <Navigation />
