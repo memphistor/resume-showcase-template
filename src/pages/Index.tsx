@@ -12,7 +12,7 @@ import PortfolioSection from "@/components/sections/PortfolioSection";
 import ContactSection from "@/components/sections/ContactSection";
 import FooterSection from "@/components/sections/FooterSection";
 
-const SITE_URL = "https://resume-showcase-template.lovable.app";
+import { SITE_URL } from "@/lib/site";
 
 const Index = () => {
   const location = useLocation();
